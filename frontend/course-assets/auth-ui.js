@@ -8,8 +8,10 @@
   };
 
   let currentUser = null;
+  let homeLoginNotice = "";
   const authBtn = document.getElementById("nav-auth-btn");
   const adminLink = document.getElementById("nav-admin-link");
+  const homeLoginCard = document.getElementById("home-login-card");
   const isHttp = location.protocol === "http:" || location.protocol === "https:";
 
   function esc(value) {
@@ -33,6 +35,110 @@
       authBtn.setAttribute("aria-label", "登录资源库账号");
       if (adminLink) adminLink.hidden = true;
     }
+  }
+
+  async function requestLogin(username, password) {
+    try {
+      const resp = await fetch("/api/auth/login", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, password })
+      });
+      const data = await resp.json().catch(() => ({}));
+      if (!resp.ok) {
+        return { ok: false, message: data.detail || "登录失败，请检查账号和密码。" };
+      }
+      currentUser = data.user || null;
+      updateHeader();
+      window.dispatchEvent(new CustomEvent("rl-auth-changed", { detail: currentUser }));
+      return { ok: true, user: currentUser };
+    } catch {
+      return { ok: false, message: "无法连接服务器，请稍后重试。" };
+    }
+  }
+
+  async function requestLogout() {
+    try {
+      await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" });
+    } catch {}
+    currentUser = null;
+    updateHeader();
+    window.dispatchEvent(new CustomEvent("rl-auth-changed", { detail: null }));
+  }
+
+  function renderHomeLogin() {
+    if (!homeLoginCard) return;
+    const notice = homeLoginNotice;
+    homeLoginNotice = "";
+
+    if (currentUser) {
+      const canManage = ["admin", "teacher"].includes(currentUser.role);
+      const name = currentUser.display_name || currentUser.username || "用户";
+      const initial = Array.from(String(name).trim())[0] || "学";
+      homeLoginCard.innerHTML = `
+        <div class="home-login-profile">
+          <div class="home-login-user">
+            <span class="home-login-avatar" aria-hidden="true">${esc(initial)}</span>
+            <div class="home-login-user-copy">
+              <p class="home-login-eyebrow">已登录</p>
+              <strong>${esc(name)}</strong><span class="home-login-role">${esc(ROLE_LABELS[currentUser.role] || currentUser.role)}</span>
+              <p class="home-login-account">账号：${esc(currentUser.username)}</p>
+            </div>
+          </div>
+          <p class="home-login-hint">已登录，可继续浏览课程与学习内容；后续学习记录将关联到本账号。</p>
+          <div class="home-login-actions">
+            ${canManage ? '<a class="btn solid" href="admin.html">进入管理后台</a><a class="btn light" href="#resources" data-visit>继续浏览课程</a>' : '<a class="btn solid" href="#resources" data-visit>继续学习</a>'}
+            <button type="button" class="btn light" data-home-logout>退出登录</button>
+          </div>
+        </div>`;
+      const logoutBtn = homeLoginCard.querySelector("[data-home-logout]");
+      if (logoutBtn) {
+        logoutBtn.addEventListener("click", async () => {
+          logoutBtn.disabled = true;
+          logoutBtn.textContent = "正在退出…";
+          homeLoginNotice = "已退出登录。";
+          await requestLogout();
+        });
+      }
+      return;
+    }
+
+    homeLoginCard.innerHTML = `
+      <form id="home-login-form" class="home-login-form">
+        <div class="home-login-form-head">
+          <h3>账号登录</h3>
+          <p>使用学院分配的账号登录</p>
+        </div>
+        <div class="home-login-grid">
+          <label for="home-login-username">账号
+            <input id="home-login-username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="64" placeholder="请输入账号">
+          </label>
+          <label for="home-login-password">密码
+            <input id="home-login-password" name="password" type="password" autocomplete="current-password" required maxlength="128" placeholder="请输入密码">
+          </label>
+        </div>
+        <div class="home-login-form-row">
+          <button type="submit" class="btn solid home-login-submit" id="home-login-submit">登录 <span aria-hidden="true">→</span></button>
+          <p class="home-login-note">不开放自助注册，账号由学院统一分配</p>
+        </div>
+        <p id="home-login-status" class="auth-status" role="status" aria-live="polite"></p>
+      </form>`;
+    const form = homeLoginCard.querySelector("#home-login-form");
+    if (!form) return;
+    const status = form.querySelector("#home-login-status");
+    const submit = form.querySelector("#home-login-submit");
+    if (notice && status) status.textContent = notice;
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      submit.disabled = true;
+      status.textContent = "正在验证…";
+      const result = await requestLogin(form.elements.username.value.trim(), form.elements.password.value);
+      if (!result.ok) {
+        status.textContent = result.message;
+        submit.disabled = false;
+      }
+    });
   }
 
   async function refreshSession() {
@@ -79,30 +185,13 @@
       event.preventDefault();
       submit.disabled = true;
       status.textContent = "正在验证…";
-      try {
-        const resp = await fetch("/api/auth/login", {
-          method: "POST",
-          credentials: "same-origin",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            username: form.elements.username.value.trim(),
-            password: form.elements.password.value
-          })
-        });
-        const data = await resp.json().catch(() => ({}));
-        if (!resp.ok) {
-          status.textContent = data.detail || "登录失败，请检查账号和密码。";
-          return;
-        }
-        currentUser = data.user || null;
-        updateHeader();
-        window.dispatchEvent(new CustomEvent("rl-auth-changed", { detail: currentUser }));
-        if (typeof modal !== "undefined" && modal.open) modal.close();
-      } catch {
-        status.textContent = "无法连接服务器，请稍后重试。";
-      } finally {
+      const result = await requestLogin(form.elements.username.value.trim(), form.elements.password.value);
+      if (!result.ok) {
+        status.textContent = result.message;
         submit.disabled = false;
+        return;
       }
+      if (typeof modal !== "undefined" && modal.open) modal.close();
     });
   }
 
@@ -126,12 +215,8 @@
     if (logoutBtn) {
       logoutBtn.addEventListener("click", async () => {
         logoutBtn.disabled = true;
-        try {
-          await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" });
-        } catch {}
-        currentUser = null;
-        updateHeader();
-        window.dispatchEvent(new CustomEvent("rl-auth-changed", { detail: null }));
+        homeLoginNotice = "已退出登录。";
+        await requestLogout();
         if (typeof modal !== "undefined" && modal.open) modal.close();
       });
     }
@@ -143,6 +228,8 @@
       else openLoginModal();
     });
   }
+
+  window.addEventListener("rl-auth-changed", renderHomeLogin);
 
   function formatSize(bytes) {
     if (!bytes) return "";
@@ -192,8 +279,10 @@
   window.rlAuth = {
     getUser: () => currentUser,
     refreshSession,
-    openLoginModal
+    openLoginModal,
+    renderHomeLogin
   };
 
+  renderHomeLogin();
   refreshSession();
 })();

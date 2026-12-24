@@ -73,7 +73,7 @@ chmod +x scripts/sync_media.sh
 
 ## 日常使用与更新
 
-- **打开后台**：访问 `http(s)://你的域名或IP/admin.html`，用 `.env` 中设置的管理员账号登录。
+- **打开后台**：访问 `http(s)://你的域名或IP/admin.html`，用学院分配的管理员账号登录（首次部署管理员由 `.env` 的 `INIT_ADMIN_*` 初始化）。
 - **创建账号**：后台 → 账号管理 → 新增账号（支持 `teacher`、`student`、`admin`）。
 - **上传资源**：后台 → 资源上传与管理，选择课程和文件即可（支持进度条，自动发布到对应课程页底部「新增上传资源」区域）。
 - **数据备份**：系统每天自动使用 SQLite 在线备份接口生成 `.sqlite3.gz` 快照；也可在后台 → 数据备份与状态 手动「立即创建备份」并下载到本机。
@@ -86,6 +86,14 @@ chmod +x scripts/sync_media.sh
   # Docker 方式：cd deploy && docker compose up -d --build
   ```
   因为媒体、上传文件和数据库都在 `/data/resource-library/`，升级代码不会影响任何数据。
+
+## 首页学习登录
+
+- 首页 hero 下方内置「学习登录 · 账号中心」登录区，学生、教师与管理员统一使用 `/api/auth/login` 登录；页头「登录」按钮弹窗与首页登录卡状态实时同步。
+- 登录后：管理员/教师显示「进入管理后台」，学生显示「继续学习」；支持退出登录，页面刷新后保持登录状态。
+- 不开放自助注册，学生/教师账号由管理员在后台「账号管理」创建；管理员账号由学院统一分配。
+- 后端已提供学习记录接口 `GET/PUT /api/me/progress`（按用户 + 命名空间保存 JSON）；当前前端学习进度仍保存在浏览器本地（localStorage），后续接入该接口即可按账号记录学习情况。
+- 相关文件：`frontend/index.html`（登录区结构）、`frontend/course-assets/auth-ui.js`（登录/登出与状态同步）、`frontend/course-assets/auth-ui.css`（登录区样式）。
 
 ## 维护模式（服务器维护页）
 

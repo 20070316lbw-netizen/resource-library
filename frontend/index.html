@@ -125,7 +125,7 @@ dialog::backdrop{background:#26100eb9}
 <link rel="stylesheet" href="course-assets/tax-progress.css">
 <link rel="stylesheet" href="course-assets/showcase.css">
 <link rel="stylesheet" href="course-assets/sky-library.css?v=20261221d">
-<link rel="stylesheet" href="course-assets/auth-ui.css?v=20261224a">
+<link rel="stylesheet" href="course-assets/auth-ui.css?v=20261224b">
 </head>
 <body data-media="video">
 <header class="top">
@@ -169,6 +169,21 @@ dialog::backdrop{background:#26100eb9}
         </div>
       </div>
     </div>
+    <section class="home-login-band" id="home-login" aria-labelledby="home-login-title" data-ka-ignore>
+      <div class="wrap home-login-inner">
+        <div class="home-login-copy">
+          <p class="section-label">学习登录 · 账号中心</p>
+          <h2 id="home-login-title">登录后，记录你的学习足迹</h2>
+          <p>学生、教师与管理员统一使用学院分配的账号登录。后续课程学习、练习作答等学习记录将按账号保存，便于持续了解学习情况。</p>
+          <ul class="home-login-role-tags" aria-label="支持的账号类型">
+            <li>学生</li><li>教师</li><li>管理员</li>
+          </ul>
+        </div>
+        <div class="home-login-card" id="home-login-card">
+          <noscript><p class="auth-note">请启用 JavaScript 后登录。</p></noscript>
+        </div>
+      </div>
+    </section>
     <section class="home-overview-band" aria-labelledby="intro-heading">
       <div class="wrap home-overview">
         <div class="home-meta-bar">
@@ -846,6 +861,6 @@ if (typeof startExemplars === "function") startExemplars(showDialog);
 if (typeof startAnalytics === "function") startAnalytics(courses, courseHref);
 </script>
 <script defer src="course-assets/knowledge-audio.js?v=20261224a"></script>
-<script defer src="course-assets/auth-ui.js?v=20261224a"></script>
+<script defer src="course-assets/auth-ui.js?v=20261224b"></script>
 </body>
 </html>
