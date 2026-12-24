@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>理实结合｜税法学习</title>
+  <link rel="stylesheet" href="tax-question-bank.css">
+  <link rel="stylesheet" href="tax-sky.css">
+  <link rel="stylesheet" href="tax-practice.css">
+  <script defer src="tax-practice-data.js"></script>
+  <script defer src="tax-practice-books-data.js"></script>
+  <script defer src="tax-practice-qa-data.js"></script>
+  <script defer src="tax-practice-workbook-data.js"></script>
+  <script defer src="tax-practice-02-extended-data.js?v=20261216c"></script>
+  <script defer src="tax-practice-03-data.js"></script>
+  <script defer src="../tax-progress.js?v=20261216d"></script>
+  <script defer src="tax-practice.js?v=20261221"></script>
+  <script defer src="../engagement.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="frame topbar-inner">
+      <a class="back-link" href="../../hongxin-resource-library.html#course-tax-law">← 税法课程</a>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
+        <a class="source-link" href="tax-policy-reader.html">税法政策查询</a>
+        <a class="source-link" href="tax-knowledge.html">税法知识星图</a>
+        <a class="source-link" href="tax-planning-integration.html">纳税筹划理实结合</a>
+      </div>
+    </div>
+  </header>
+  <main class="frame practical-bank">
+    <section class="application-index" aria-labelledby="practice-title">
+      <header class="analysis-header">
+        <div><h1 id="practice-title">理实结合</h1><p>按业务流程与税种专题逐题练习。先写判断、依据与处理要点，再对照参考答案、政策依据和资料出处。</p></div>
+        <p id="practice-progress" role="status"></p>
+      </header>
+      <details class="practice-policy" data-ka-ignore>
+        <summary>税务实操题库 · Word 原稿</summary>
+        <ul>
+          <li><a href="../originals/tax-practice/03-expanded.docx" download="税务实操题库（扩展版）.docx">税务实操题库（扩展版）</a></li>
+          <li><a href="../originals/tax-practice/03-analysis.docx" download="税务实操题库（题目：税务解析）.docx">税务实操题库（题目：税务解析）</a></li>
+        </ul>
+        <p>题库保留原稿的答复口径，练习时请留意政策所属期间和原稿中的识别误差。</p>
+      </details>
+      <nav id="practice-topics" class="analysis-filter" aria-label="选择实操主题"></nav>
+      <div class="analysis-workspace">
+        <aside aria-label="实操题目目录">
+          <div class="practice-tools">
+            <label class="practice-search-label">
+              <span class="visually-hidden">搜索实操题目</span>
+              <input id="practice-search" type="search" placeholder="全库检索标题、场景或出处…" autocomplete="off">
+            </label>
+            <select id="practice-status" aria-label="按作答状态筛选">
+              <option value="all">全部题目</option>
+              <option value="todo">仅看待作答</option>
+              <option value="done">仅看已作答</option>
+            </select>
+          </div>
+          <p id="practice-filter-hint" class="practice-filter-hint" role="status"></p>
+          <ul id="practice-questions" class="analysis-results"></ul>
+        </aside>
+        <div>
+          <article id="practice-question" class="analysis-question" aria-labelledby="practice-current"></article>
+          <nav class="lesson-pages practice-navigation" aria-label="逐题练习">
+            <a id="practice-prev">← 上一题</a>
+            <span id="practice-position"></span>
+            <a id="practice-next">下一题 →</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+    <noscript><p>启用 JavaScript 后可以作答和逐题查看参考答案。</p></noscript>
+  </main>
+<script defer src="../knowledge-audio.js?v=20261221d"></script>
+</body>
+</html>

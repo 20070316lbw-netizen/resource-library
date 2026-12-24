@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>业财税一体化｜企业纳税筹划</title>
+  <link rel="stylesheet" href="tax-question-bank.css">
+  <link rel="stylesheet" href="tax-sky.css">
+  <link rel="stylesheet" href="tax-practice.css">
+  <script defer src="tax-planning-integration-data.js"></script>
+  <script defer src="tax-planning-lessons-practice-data.js"></script>
+  <script defer src="tax-planning-180cases-data.js?v=20261216c"></script>
+  <script defer src="tax-planning-integration.js"></script>
+  <script defer src="../engagement.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="frame topbar-inner">
+      <a class="back-link" href="../../hongxin-resource-library.html#learn-tax-planning">← 纳税筹划练习</a>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
+        <a class="source-link" href="tax-practice.html">税法理实结合</a>
+        <a class="source-link" href="../../hongxin-resource-library.html#course-tax-planning">纳税筹划课程</a>
+      </div>
+    </div>
+  </header>
+  <main class="frame practical-bank">
+    <section class="application-index" aria-labelledby="integration-title">
+      <header class="analysis-header">
+        <div>
+          <h1 id="integration-title">业财税一体化</h1>
+          <p>依据国家税务总局官方税收优惠政策指引、《企业纳税筹划》32 次课教案及经典税务筹划案例库，按业务实质、财务核算、税务申报与思政知识迁移逐题练习（共 439 题）。</p>
+        </div>
+        <p id="integration-progress" role="status"></p>
+      </header>
+      <nav id="integration-topics" class="analysis-filter" aria-label="选择一体化专题"></nav>
+      <div class="analysis-workspace">
+        <aside aria-label="一体化题目目录">
+          <div class="practice-tools">
+            <label class="practice-search-label">
+              <span class="visually-hidden">搜索一体化题目</span>
+              <input id="integration-search" type="search" placeholder="全库检索标题、场景、政策或课次…" autocomplete="off">
+            </label>
+            <select id="integration-status" aria-label="按作答状态筛选">
+              <option value="all">全部题目</option>
+              <option value="todo">仅看待作答</option>
+              <option value="done">仅看已作答</option>
+            </select>
+          </div>
+          <p id="integration-filter-hint" class="practice-filter-hint" role="status"></p>
+          <ul id="integration-questions" class="analysis-results"></ul>
+        </aside>
+        <div>
+          <article id="integration-question" class="analysis-question" aria-labelledby="integration-current"></article>
+          <nav class="lesson-pages practice-navigation" aria-label="逐题练习">
+            <a id="integration-prev">← 上一题</a>
+            <span id="integration-position"></span>
+            <a id="integration-next">下一题 →</a>
+          </nav>
+        </div>
+      </div>
+      <details class="integration-sources">
+        <summary>查看本期配套国家税务总局官方政策指引、课程教案与经典筹划案例出处（5 项）</summary>
+        <ul id="integration-source-list"></ul>
+      </details>
+    </section>
+    <noscript><p>启用 JavaScript 后可以作答和逐题查看参考答案。</p></noscript>
+  </main>
+<script defer src="../knowledge-audio.js"></script>
+</body>
+</html>

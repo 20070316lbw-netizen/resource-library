@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head data-tax-reading>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>税法政策查询与原文阅读器｜税法学习</title>
+  <link rel="stylesheet" href="tax-question-bank.css?v=20261221d">
+  <link rel="stylesheet" href="tax-sky.css?v=20261221d">
+  <link rel="stylesheet" href="../tax-progress.css">
+  <link rel="stylesheet" href="tax-policy-reader.css?v=20261221d">
+  <script defer src="tax-policy-data.js?v=20261221d"></script>
+  <script defer src="../tax-progress.js?v=20261221d"></script>
+  <script defer src="tax-policy-reader.js?v=20261221d"></script>
+  <script defer src="../engagement.js"></script>
+  <script defer src="../knowledge-audio.js?v=20261221d"></script>
+</head>
+<body>
+  <header class="topbar" data-ka-ignore>
+    <div class="frame topbar-inner">
+      <a class="back-link" href="../../hongxin-resource-library.html#course-tax-law">← 税法课程</a>
+      <nav class="topbar-links" aria-label="税法关联工具">
+        <a class="source-link" href="tax-knowledge.html">税法知识星图</a>
+        <a class="source-link" href="tax-question-bank.html">配套题库</a>
+        <a class="source-link" href="tax-practice.html">理实结合</a>
+        <a class="source-link" href="tax-violation-cases.html">违规案例集</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="frame policy-bank">
+    <section class="application-index" aria-labelledby="policy-title">
+      <header class="analysis-header" data-ka-ignore>
+        <div>
+          <h1 id="policy-title">税法政策查询与原文阅读器</h1>
+          <p>收录我国现行全部 18 个税种核心法律、国务院行政法规及高频现行财税政策公告官方原文，支持跨法全文检索、条文直达、引用复制与离线精读。</p>
+        </div>
+      </header>
+
+      <div id="policy-kpis" class="policy-kpi-strip" data-ka-ignore aria-label="税法政策库概览"></div>
+
+      <div class="policy-query-bar" data-ka-ignore>
+        <label class="policy-search-wrap">
+          <span class="visually-hidden">搜索税法法规与政策原文</span>
+          <span class="policy-search-icon" aria-hidden="true">⌕</span>
+          <input id="policy-search" type="search" placeholder="搜法规名、文号、条号（如第22条）或关键词（如留抵退税）…" autocomplete="off">
+          <button type="button" id="policy-clear-search" class="policy-clear-btn" hidden>清空</button>
+        </label>
+        <select id="policy-level" aria-label="按效力层级筛选">
+          <option value="all">全部效力层级</option>
+          <option value="法律">国家法律</option>
+          <option value="行政法规">行政法规</option>
+          <option value="部门规章与公告">部门规章与公告</option>
+        </select>
+        <button type="button" id="policy-bookmarks-only" class="policy-bookmark-filter" aria-pressed="false">
+          <span aria-hidden="true">★</span> 仅看收藏（<span id="policy-bookmark-count">0</span>）
+        </button>
+      </div>
+
+      <div class="policy-hot-tags" id="policy-hot-tags" data-ka-ignore aria-label="高频查询关键词">
+        <span class="policy-hot-label">常用检索：</span>
+        <button type="button" data-hot-query="留抵退税">留抵退税</button>
+        <button type="button" data-hot-query="起征点">起征点</button>
+        <button type="button" data-hot-query="小规模纳税人">小规模纳税人</button>
+        <button type="button" data-hot-query="六税两费">六税两费</button>
+        <button type="button" data-hot-query="加计扣除">加计扣除</button>
+        <button type="button" data-hot-query="专项附加扣除">专项附加扣除</button>
+        <button type="button" data-hot-query="视同应税交易">视同应税交易</button>
+        <button type="button" data-hot-query="数电发票">数电发票</button>
+        <button type="button" data-hot-query="滞纳金">滞纳金</button>
+      </div>
+
+      <nav id="policy-categories" class="analysis-filter" data-ka-ignore aria-label="按税种与课程章节筛选"></nav>
+
+      <div class="analysis-workspace policy-workspace">
+        <aside class="policy-sidebar" data-ka-ignore aria-label="法规政策目录">
+          <p id="policy-filter-hint" class="practice-filter-hint" role="status"></p>
+          <ul id="policy-list" class="analysis-results policy-results"></ul>
+        </aside>
+
+        <div class="policy-reader-column">
+          <div class="policy-toolbar" data-ka-ignore role="region" aria-label="原文阅读控制栏">
+            <div class="policy-toolbar-group">
+              <form id="policy-art-jump-form" class="policy-art-jump">
+                <label class="visually-hidden" for="policy-art-jump">输入条文号跳转</label>
+                <input id="policy-art-jump" type="text" inputmode="text" placeholder="跳至条号（如 22）" autocomplete="off">
+                <button type="submit">定位</button>
+              </form>
+              <div id="policy-hit-nav" class="policy-hit-nav" hidden>
+                <button type="button" id="policy-hit-prev" aria-label="上一处匹配">↑ 上一处</button>
+                <span id="policy-hit-status" role="status">0 / 0</span>
+                <button type="button" id="policy-hit-next" aria-label="下一处匹配">↓ 下一处</button>
+              </div>
+            </div>
+
+            <div class="policy-toolbar-group">
+              <button type="button" id="policy-toc-toggle" class="policy-tool-btn" aria-expanded="false">篇内目录</button>
+              <div class="policy-seg-group" role="group" aria-label="调节阅读字号">
+                <button type="button" data-font="sm" aria-pressed="false" title="小字号">A-</button>
+                <button type="button" data-font="md" aria-pressed="true" title="标准字号">A</button>
+                <button type="button" data-font="lg" aria-pressed="false" title="大字号">A+</button>
+              </div>
+              <div class="policy-seg-group" role="group" aria-label="切换阅读底色">
+                <button type="button" data-theme="paper" aria-pressed="true">纸白</button>
+                <button type="button" data-theme="warm" aria-pressed="false">暖笺</button>
+              </div>
+              <button type="button" id="policy-bookmark-btn" class="policy-tool-btn" aria-pressed="false">☆ 收藏</button>
+              <button type="button" id="policy-print-btn" class="policy-tool-btn">打印 / 导出PDF</button>
+            </div>
+          </div>
+
+          <article id="policy-detail" class="analysis-question policy-article" aria-labelledby="policy-current"></article>
+
+          <nav class="lesson-pages practice-navigation" data-ka-ignore aria-label="逐部浏览">
+            <button type="button" id="policy-prev" class="btn light">← 上一部</button>
+            <span id="policy-position"></span>
+            <button type="button" id="policy-next" class="btn light">下一部 →</button>
+          </nav>
+        </div>
+      </div>
+
+      <footer class="policy-footer" data-ka-ignore>
+        <p>本阅读器收录的法规与政策文本均抓取自全国人大国家法律法规数据库、中国政府网、财政部官网及国家税务总局政策法规库公开官方发布页面，仅供高校《税法》课程教学研读。实务适用与最新修订请以各主管部门官方平台发布的现行有效文本为准。</p>
+        <div class="policy-footer-links">
+          <a href="https://flk.npc.gov.cn/" target="_blank" rel="noopener">国家法律法规数据库 ↗</a>
+          <a href="https://fgk.chinatax.gov.cn/" target="_blank" rel="noopener">国家税务总局政策法规库 ↗</a>
+          <a href="https://szs.mof.gov.cn/zhengcefabu/" target="_blank" rel="noopener">财政部税政司政策发布 ↗</a>
+          <a href="https://www.gov.cn/zhengce/" target="_blank" rel="noopener">中国政府网政策库 ↗</a>
+        </div>
+      </footer>
+    </section>
+
+    <noscript><p>启用 JavaScript 后可进行跨法检索与税法政策原文阅读。</p></noscript>
+  </main>
+
+  <div id="policy-toast" class="policy-toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

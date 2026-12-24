@@ -1,0 +1,24 @@
+.tax-congratulations {
+  width: min(90vw, 430px);
+  box-sizing: border-box;
+  padding: 2rem;
+  border: 1px solid #ebd3ce;
+  border-radius: 20px;
+  text-align: center;
+  color: #632c3a;
+  background: #fffdfa;
+  box-shadow: 0 24px 80px #46202b44;
+}
+.tax-congratulations::backdrop { background: #26132188; }
+.tax-congratulations form > p:first-child { color: #b57736; font-size: 2.7rem; margin: 0; }
+.tax-congratulations button {
+  padding: .6rem 1.25rem;
+  border: 0;
+  border-radius: 8px;
+  background: #862e44;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+.tax-self-review { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .75rem; }
+.tax-self-review button[aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: 2px; }

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>券商官方文件实务案例集｜证券投资学</title>
+  <link rel="stylesheet" href="tax-question-bank.css">
+  <link rel="stylesheet" href="tax-sky.css">
+  <link rel="stylesheet" href="tax-practice.css">
+  <link rel="stylesheet" href="tax-violation-cases.css">
+  <script defer src="securities-broker-cases-data.js?v=20261216c"></script>
+  <script defer src="securities-broker-cases.js?v=20261216c"></script>
+  <script defer src="../engagement.js"></script>
+</head>
+<body>
+  <header class="topbar" id="sec-cases-topbar">
+    <div class="frame topbar-inner">
+      <a class="back-link" href="../../hongxin-resource-library.html#course-securities-investment">← 证券投资学</a>
+      <div class="topbar-links">
+        <a class="source-link" href="securities-broker-practice.html">券商文件实务题库（24题）</a>
+        <a class="source-link" href="securities-investment-practice.html">信息披露研讨</a>
+      </div>
+    </div>
+  </header>
+  <main class="frame violation-bank">
+    <section class="application-index" aria-labelledby="sec-case-title">
+      <header class="analysis-header">
+        <div>
+          <h1 id="sec-case-title">券商官方文件实务案例集</h1>
+          <p>严格依据中信证券、中信建投、华泰证券、国泰海通、方正证券、财信证券、湘财证券、中山证券等持牌证券公司官网公开的《风险揭示书》《客户须知》与投教原件编制，逐案拆解交易规则、风险触发路径与理性合规决策。</p>
+        </div>
+      </header>
+      <div id="sec-case-kpis" class="violation-kpi-strip" aria-label="案例库统计概览"></div>
+      <nav id="sec-case-categories" class="analysis-filter" aria-label="按课程专题筛选案例"></nav>
+      <div class="analysis-workspace">
+        <aside aria-label="实务案例目录">
+          <div class="practice-tools">
+            <label class="practice-search-label">
+              <span class="visually-hidden">搜索券商官方文件实务案例</span>
+              <input id="sec-case-search" type="search" placeholder="检索券商、品种、规则或关键词…" autocomplete="off">
+            </label>
+            <select id="sec-case-risk" aria-label="按风险属性筛选">
+              <option value="all">全部风险属性（12例）</option>
+              <option value="high">高杠杆与极端亏损风险</option>
+              <option value="medium">交易规则与流动性风险</option>
+              <option value="compliance">适当性与合规防非风险</option>
+            </select>
+          </div>
+          <p id="sec-case-filter-hint" class="practice-filter-hint" role="status"></p>
+          <ul id="sec-case-list" class="analysis-results"></ul>
+        </aside>
+        <div>
+          <article id="sec-case-detail" class="analysis-question" aria-labelledby="sec-case-current"></article>
+          <nav class="lesson-pages practice-navigation" aria-label="逐案浏览">
+            <button type="button" id="sec-case-prev" class="btn light">← 上一案</button>
+            <span id="sec-case-position"></span>
+            <button type="button" id="sec-case-next" class="btn light">下一案 →</button>
+          </nav>
+        </div>
+      </div>
+      <footer class="violation-footer">
+        <p>本案例集所引用条款均直接提取自上述 8 家持牌证券公司官方网站公开公示的正式 PDF 原件，用于《证券投资学》课程案例教学与风险意识训练。实际开户及交易时，请以所属开户券商最新发布并签署的正式协议为准。</p>
+        <div class="violation-footer-links" id="sec-case-footer-links"></div>
+      </footer>
+    </section>
+    <noscript><p>启用 JavaScript 后可交互筛选和逐案查阅券商官方文件实务案例集。</p></noscript>
+  </main>
+<script defer src="../knowledge-audio.js"></script>
+</body>
+</html>

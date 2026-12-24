@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>经纬税脉 · 国家与社会之间 —— 中国税史与明清岭南社会青绿长卷元宇宙</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- ================= 1. 启幕卷轴遮罩 ================= -->
+  <section id="intro-overlay" class="intro-overlay" aria-label="卷轴启幕">
+    <div class="scroll-wings rice-paper-bg">
+      <div class="scroll-rod left" aria-hidden="true"></div>
+      <div class="scroll-rod right" aria-hidden="true"></div>
+
+      <div class="intro-badge-row">
+        <span class="seal-pill">新中式青绿水墨长卷</span>
+        <span class="seal-pill">宏观通史 × 广东区域社会史双书融通</span>
+        <span class="seal-pill is-red">古今税制 / 课程思政对照</span>
+      </div>
+
+      <h1 class="intro-title">经纬税脉 · 国家与社会之间</h1>
+      <p class="intro-sub">
+        以刘志伟《在国家与社会之间：明清广东地区里甲赋役制度与乡村社会（增订本）》与张敬群《中国税史品读》为学术双柱，构筑可漫步、可切身扮役、可拨算盘推演的四千年税史与明清岭南青绿画境。
+      </p>
+
+      <div class="intro-stats">
+        <div class="stat-box"><strong>7 大画境</strong><span>从云梦税始到智慧税务</span></div>
+        <div class="stat-box"><strong>31 枚印章</strong><span>实景碑刻与双书对话点</span></div>
+        <div class="stat-box"><strong>6 大工坊</strong><span>里甲转盘·高要算账·图甲</span></div>
+        <div class="stat-box"><strong>154 句经</strong><span>完整《中国税史三字经》</span></div>
+      </div>
+
+      <button id="btn-start-world" class="btn-enter-world">展开万里长卷</button>
+
+      <p class="intro-books-foot">
+        <a class="intro-back-link" href="../../hongxin-resource-library.html#course-tax-law">← 返回税法课程</a>
+        <span> · 湖南信息学院管理学院 · 税史与社会治理研学互动图景</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= 2. 顶部雅致导航栏 ================= -->
+  <header id="top-hud" class="top-hud">
+    <div class="hud-left">
+      <a class="hud-btn hud-course-back" href="../../hongxin-resource-library.html#course-tax-law" title="返回税法课程页">← 税法课程</a>
+      <div id="brand-home" class="brand-mark" title="返回全景长卷">
+        <span class="brand-seal">税脉</span>
+        <span class="brand-title">经纬税脉 · 国家与社会之间</span>
+      </div>
+      <span id="hud-crumb" class="hud-crumb">万里税脉全景</span>
+      <button id="btn-back-world" class="hud-btn is-back hidden">← 返回全景</button>
+    </div>
+
+    <div id="persona-bar" class="hud-center" aria-label="漫游化身切换"></div>
+
+    <div class="hud-right">
+      <button id="btn-open-workshops" class="hud-btn">⚙ 推演工坊</button>
+      <button id="btn-open-szj" class="hud-btn">📜 三字经阁</button>
+      <button id="btn-toggle-ideology" class="hud-btn" title="切换所有知识点「古今税制/课程思政对照」折叠栏默认状态">思政对照：默认折叠</button>
+      <button id="btn-open-search" class="hud-btn">🔍 检索</button>
+      <button id="btn-open-seals" class="hud-btn">印谱 <span id="seal-counter" class="seal-count-badge">0/31</span></button>
+    </div>
+  </header>
+
+  <!-- ================= 3. Layer 1 全景万里长卷舞台 ================= -->
+  <main id="world-stage" class="world-stage">
+    <canvas id="ambient-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
+
+    <div id="scroll-viewport" class="scroll-viewport" aria-label="拖拽或滚轮缩放全景画卷">
+      <div id="scroll-canvas" class="scroll-canvas">
+        <img src="assets/art/world-scroll.jpg" alt="经纬税脉中国四千年税史与明清广东社会全景长卷" draggable="false" />
+        <svg id="veins-overlay" class="veins-overlay" viewBox="0 0 1000 562.5" preserveAspectRatio="none" aria-hidden="true"></svg>
+
+        <!-- 虚拟漫游化身标记 -->
+        <div id="world-avatar" class="world-avatar" aria-hidden="true">
+          <div id="avatar-bubble" class="avatar-bubble">税史观澜客 · 漫游长卷中</div>
+          <div id="avatar-token" class="avatar-token">儒</div>
+        </div>
+
+        <!-- 七大画境入口锚点 -->
+        <div id="world-pins-layer"></div>
+      </div>
+    </div>
+
+    <!-- 右上缩放控件 -->
+    <div class="zoom-controls" aria-label="画卷缩放控制">
+      <button id="btn-zoom-in" class="zoom-btn" title="放大画卷">+</button>
+      <button id="btn-zoom-out" class="zoom-btn" title="缩小画卷">−</button>
+      <button id="btn-zoom-reset" class="zoom-btn" title="全卷复原">全</button>
+    </div>
+
+    <!-- 右下缩略小地图 -->
+    <div id="minimap-box" class="minimap-box" title="点击快速定位全景视野">
+      <img src="assets/art/world-scroll.jpg" alt="缩略小地图" draggable="false" />
+      <div id="minimap-rect" class="minimap-rect"></div>
+    </div>
+
+    <!-- 底部 五阶段 · 四节点 时空长河滑块 -->
+    <section id="timeline-dock" class="timeline-dock" aria-label="中国税制演进五阶段四节点时空长河">
+      <div class="dock-header">
+        <div class="dock-title-group">
+          <span class="dock-title">三条脉络 · 四个节点 · 五个阶段</span>
+          <span id="dock-active-info" class="dock-active-info"></span>
+        </div>
+        <div class="dock-tools">
+          <label class="vein-switch">
+            <input type="checkbox" id="toggle-veins-cb" checked />
+            <span>显隐三条脉络流光</span>
+          </label>
+          <button id="btn-toggle-dock" class="btn-ghost-xs">收起长河 ▼</button>
+        </div>
+      </div>
+      <div class="dock-body">
+        <div id="milestones-track" class="milestones-track"></div>
+        <div id="vein-meters" class="vein-meters"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= 4. Layer 2 七大实景画境视图 ================= -->
+  <section id="scene-stage" class="scene-stage" aria-label="实景画境">
+    <div class="scene-topbar">
+      <div class="scene-title-wrap">
+        <span id="scene-idx-badge" class="scene-idx-badge">境一</span>
+        <div>
+          <h2 id="scene-h1" class="scene-h1"></h2>
+          <div id="scene-meta-tag" class="scene-meta-tag"></div>
+        </div>
+      </div>
+      <div class="scene-nav-actions">
+        <span id="scene-progress-pill" class="hud-crumb">本境已采 0/4 印</span>
+        <button id="scene-open-ws" class="btn-seal-sm">⚙ 打开本境工坊</button>
+        <button id="scene-prev" class="hud-btn">◀ 上一境</button>
+        <button id="scene-next" class="hud-btn">下一境 ▶</button>
+      </div>
+    </div>
+
+    <div class="scene-frame-outer">
+      <div class="scene-frame">
+        <img id="scene-image" src="" alt="" draggable="false" />
+        <div id="scene-hotspots-layer"></div>
+      </div>
+    </div>
+
+    <div id="scene-bottom-summary" class="scene-bottom-summary"></div>
+  </section>
+
+  <!-- ================= 5. Layer 3 宣纸古籍知识抽屉 ================= -->
+  <aside id="knowledge-drawer" class="knowledge-drawer rice-paper-bg" aria-label="知识点详解抽屉">
+    <header class="drawer-header">
+      <div>
+        <div id="drawer-source" class="drawer-source"></div>
+        <h3 id="drawer-title" class="drawer-title"></h3>
+      </div>
+      <div class="drawer-head-right">
+        <div id="drawer-seal-stamp" class="seal-stamp" aria-label="知识点印章"></div>
+        <button id="drawer-close" class="btn-close-x" title="关闭详情 (Esc)">×</button>
+      </div>
+    </header>
+    <div id="drawer-body" class="drawer-scroll-body"></div>
+    <footer id="drawer-footer" class="drawer-footer"></footer>
+  </aside>
+
+  <!-- ================= 6. 互动推演工坊弹窗 ================= -->
+  <div id="workshop-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="互动推演工坊">
+    <div class="modal-card rice-paper-bg">
+      <div class="modal-head">
+        <h3>⚙ 经纬税脉 · 互动推演与经典吟诵工坊</h3>
+        <button id="workshop-close" class="btn-close-x" title="关闭工坊 (Esc)">×</button>
+      </div>
+      <div id="workshop-switcher" class="workshop-switcher"></div>
+      <div id="workshop-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ================= 7. 游历印谱弹窗 ================= -->
+  <div id="seals-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="游历印谱">
+    <div class="modal-card rice-paper-bg">
+      <div class="modal-head">
+        <h3>朱砂印谱 · 税史田野游历全览</h3>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button id="btn-reset-seals" class="btn-ghost-xs">重置进度</button>
+          <button id="seals-close" class="btn-close-x" title="关闭 (Esc)">×</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div id="seals-summary-head" class="sim-intro"></div>
+        <div id="seals-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 8. 全文检索弹窗 ================= -->
+  <div id="search-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="史料全文检索">
+    <div class="modal-card rice-paper-bg">
+      <div class="modal-head">
+        <h3>🔍 史料、制度与三字经全文检索</h3>
+        <button id="search-close" class="btn-close-x" title="关闭 (Esc)">×</button>
+      </div>
+      <div class="modal-body">
+        <input id="search-input" type="text" class="szj-input" style="width:100%;" placeholder="检索书目史实、县例数字、古今税法或三字经诗句（如：高要、图甲、留耕堂、两税法、2026、增值税法）…" />
+        <div id="search-results" class="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 无构建纯离线顺序脚本挂载（兼容 file:// 协议） -->
+  <script src="js/data-world.js"></script>
+  <script src="js/data-scenes.js"></script>
+  <script src="js/data-sanzijing.js"></script>
+  <script src="js/simulations.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

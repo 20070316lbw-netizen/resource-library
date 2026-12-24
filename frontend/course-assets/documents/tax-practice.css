@@ -1,0 +1,57 @@
+.practical-bank { padding-block: clamp(20px, 4vw, 50px); }
+.practical-bank h1 { margin: 0; color: #641b25; font: 800 clamp(30px, 5vw, 55px)/1.2 var(--serif); }
+.practical-bank .analysis-filter a {
+  border: 1px solid #e5c3c7; border-radius: 7px; padding: .42rem .7rem; font-weight: 700;
+}
+.practical-bank .analysis-filter a[aria-current] { background: #861f2d; color: white; border-color: #861f2d; }
+.practical-bank .practice-topic-count { font-size: .82em; font-weight: 600; opacity: .86; }
+.practical-bank .practice-tools { display: grid; gap: 7px; margin-bottom: 8px; }
+.practical-bank .practice-tools input,
+.practical-bank .practice-tools select {
+  width: 100%; min-height: 40px; padding: 6px 10px;
+  border: 1px solid #dcb0b6; border-radius: 7px; background: #fcf7f5; color: #5c1922; font: inherit; font-size: .92rem;
+}
+.practical-bank .practice-filter-hint { margin: 0 0 6px; font-size: .84rem; color: #7c444b; }
+.practical-bank .practice-filter-hint:empty { display: none; }
+.practical-bank .practice-hit-topic {
+  display: block; font-size: .76rem; color: #8c3d49; font-weight: 700; margin-bottom: 2px;
+}
+.practical-bank .practice-empty {
+  padding: 12px; border: 1px dashed #e2bec3; border-radius: 7px; color: #7c444b; font-size: .9rem;
+}
+.practical-bank .analysis-results a {
+  display: flex; gap: .55rem; justify-content: space-between; align-items: baseline;
+  padding: .65rem .7rem; border: 1px solid #ead4d7; border-radius: 7px; background: #fffefa;
+}
+.practical-bank .analysis-results a[aria-current] { color: #721c27; border-color: #9d3544; background: #f9eaec; }
+.practical-bank .analysis-results a span:last-child { font-size: .82rem; flex-shrink: 0; }
+.practical-bank .analysis-question h3 { font-size: clamp(20px, 2.3vw, 30px); line-height: 1.32; }
+.practical-bank .business-facts,
+.practical-bank .practice-prompt { white-space: pre-line; }
+.practical-bank .practice-theory { white-space: pre-line; margin: 0 0 .7rem; }
+.practical-bank .analysis-answer { margin-block: .8rem; }
+.practical-bank .analysis-unlocked { padding: 1rem; }
+.practical-bank .analysis-unlocked h4 { margin: 0 0 .4rem; }
+.practical-bank .analysis-unlocked ol { padding-inline-start: 1.35rem; }
+.practical-bank .analysis-unlocked li + li { margin-top: .4rem; }
+.practical-bank .practice-source { font-size: .87rem; color: #62434b; }
+.practical-bank .practice-policy {
+  margin-top: .7rem; padding: .65rem .85rem; border: 1px solid #e7c0c5; border-radius: 8px; background: #fffbfa;
+}
+.practical-bank .practice-policy summary { cursor: pointer; color: #721c27; font-weight: 700; font-size: .9rem; }
+.practical-bank .practice-policy-body {
+  margin-top: .55rem; padding-top: .55rem; border-top: 1px solid #efdadf;
+  white-space: pre-line; font-size: .88rem; line-height: 1.65; color: #4d262d;
+}
+.practical-bank .practice-navigation [aria-disabled] { visibility: hidden; }
+.practical-bank .practice-navigation a { color: #742734; font-weight: 700; }
+.integration-sources {
+  margin-top: 22px; padding: 12px 16px; border: 1px solid #e7c0c5; border-radius: 10px; background: #fffbfa;
+}
+.integration-sources summary { cursor: pointer; color: #721c27; font-weight: 750; }
+.integration-sources ul { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 10px; }
+.integration-sources li { padding-top: 10px; border-top: 1px solid #efdadf; }
+.integration-sources li a { color: #861f2d; font-weight: 750; text-decoration: none; }
+.integration-sources li a:hover { text-decoration: underline; }
+.integration-sources li span { display: block; margin-top: 2px; font-size: .86rem; color: #7c444b; }
+.integration-sources li p { margin: 4px 0 0; font-size: .92rem; color: #5b2730; }

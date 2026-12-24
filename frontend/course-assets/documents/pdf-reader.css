@@ -1,0 +1,17 @@
+.pdf-view { background: #fbf5f2; }
+.pdf-view main { max-width: 1280px; }
+.pdf-view h1 { margin: 9px 0 14px; font-size: clamp(23px,3.4vw,40px); }
+.pdf-tools {
+  position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 7px 10px;
+  padding: 7px; background: #fcf6f3; border: 1px solid #e7c8cc; border-radius: 7px; margin-bottom: 10px;
+}
+.pdf-tools form { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.pdf-tools button, .pdf-tools input { font: inherit; font-size: 14px; border: 1px solid #ddb8bd; border-radius: 5px; min-height: 39px; padding: 3px 8px; color: #67252e; background: #fff; }
+.pdf-tools button:disabled { opacity: .45; }
+.pdf-tools button:not(:disabled):hover { background: #f8e9eb; }
+.pdf-tools input { width: 4.3rem; }
+.pdf-tools output { color: #804c53; font-size: 13px; }
+#pdf-image { display: block; width: min(100%,1050px); margin: 0 auto; background: #fff; border: 1px solid #e1c6ca; }
+#pdf-text { background: white; border: 1px solid #e6c6ca; padding: 10px 13px; margin-top: 12px; border-radius: 7px; }
+#pdf-text summary { cursor: pointer; color: #7e1e2a; }
+#pdf-extract { white-space: pre-wrap; }

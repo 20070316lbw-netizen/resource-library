@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>站内阅读</title>
+<link rel="stylesheet" href="reader.css">
+<link rel="stylesheet" href="pdf-reader.css">
+<script defer src="pdf-pages/index.js"></script>
+<script defer src="pdf-reader.js"></script>
+</head>
+<body class="pdf-view">
+<main>
+  <a class="original-link" id="pdf-back" href="../../hongxin-resource-library.html#resources">← 返回课程目录</a>
+  <h1 id="pdf-title">站内阅读</h1>
+  <p id="pdf-unavailable" hidden>未找到该阅读资料。</p>
+  <div id="pdf-content" hidden>
+    <nav class="pdf-tools" aria-label="阅读页码">
+      <button type="button" id="pdf-prev">← 上一页</button>
+      <form id="pdf-page-form"><label>页码 <input id="pdf-page-number" type="number" inputmode="numeric" min="1" required></label>
+        <span id="pdf-page-total"></span><button type="submit">跳转</button></form>
+      <button type="button" id="pdf-next">下一页 →</button>
+      <output id="pdf-current" aria-live="polite"></output>
+    </nav>
+    <img id="pdf-image" alt="">
+    <details id="pdf-text"><summary>阅读本页文字</summary><div id="pdf-extract"></div></details>
+  </div>
+</main>
+</body>
+</html>

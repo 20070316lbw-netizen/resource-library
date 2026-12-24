@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>管理后台｜课程思政资源库</title>
+  <link rel="stylesheet" href="course-assets/admin.css?v=20261224a">
+</head>
+<body>
+  <header class="admin-top">
+    <div class="wrap admin-top-inner">
+      <a class="admin-brand" href="index.html">
+        <span class="seal" aria-hidden="true">信</span>
+        <span>资源库管理后台<small>湖南信息学院 · 管理学院</small></span>
+      </a>
+      <div class="top-actions">
+        <a class="btn light sm" href="index.html">返回前台首页</a>
+        <span id="admin-user-pill" class="user-pill" hidden></span>
+        <button type="button" id="admin-logout-btn" class="btn light sm" hidden>退出登录</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap main-area">
+    <section id="login-view" class="login-card" hidden>
+      <h1>后台登录</h1>
+      <p class="note" style="margin-bottom:16px">仅限学院分配的教师与管理员账号登录。</p>
+      <form id="admin-login-form" class="form-grid">
+        <label class="field">账号
+          <input type="text" name="username" required autocomplete="username" maxlength="64">
+        </label>
+        <label class="field">密码
+          <input type="password" name="password" required autocomplete="current-password" maxlength="128">
+        </label>
+        <p id="admin-login-status" class="status-msg" role="status"></p>
+        <button type="submit" class="btn solid">登录管理后台</button>
+      </form>
+    </section>
+
+    <section id="denied-view" class="login-card" hidden>
+      <h1>无管理权限</h1>
+      <p class="note" style="margin-bottom:16px">当前账号为学生账号，仅可浏览前台资源。</p>
+      <a class="btn solid" href="index.html">返回前台首页</a>
+    </section>
+
+    <section id="console-view" hidden>
+      <div id="stats-grid" class="stats-grid" hidden></div>
+
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn" role="tab" data-tab="resources" aria-selected="true">资源上传与管理</button>
+        <button type="button" class="tab-btn" role="tab" data-tab="users" aria-selected="false" data-admin-only hidden>账号管理</button>
+        <button type="button" class="tab-btn" role="tab" data-tab="wishes" aria-selected="false" data-admin-only hidden>祝福墙管理</button>
+        <button type="button" class="tab-btn" role="tab" data-tab="backups" aria-selected="false" data-admin-only hidden>数据备份与状态</button>
+      </div>
+
+      <!-- 资源管理 -->
+      <div id="tab-resources">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>上传新资源</h2>
+            <span class="note">支持 PDF、Word、PPT、Excel、MP4、MP3、图片、ZIP（单文件上限 1 GB）</span>
+          </div>
+          <form id="upload-form" class="form-grid">
+            <div class="form-row-2">
+              <label class="field">所属课程
+                <select name="course_slug" id="upload-course" required></select>
+              </label>
+              <label class="field">资源类型（留空自动识别）
+                <input type="text" name="resource_type" maxlength="64" placeholder="如：示范教案 / 思政微课 / 实训题">
+              </label>
+            </div>
+            <label class="field">资源标题
+              <input type="text" name="title" required maxlength="200" placeholder="请输入前台展示的标题">
+            </label>
+            <label class="field">简介（可选）
+              <textarea name="description" rows="2" maxlength="2000" placeholder="简要说明适用章节、思政要点或学习任务"></textarea>
+            </label>
+            <label class="field">选择文件
+              <input type="file" name="file" id="upload-file" required>
+            </label>
+            <div id="upload-progress-box" hidden>
+              <div class="progress-wrap"><div id="upload-progress-bar" class="progress-bar"></div></div>
+              <p id="upload-progress-text" class="note" style="margin-top:4px"></p>
+            </div>
+            <p id="upload-status" class="status-msg" role="status"></p>
+            <div>
+              <button type="submit" id="upload-submit-btn" class="btn solid">上传并发布</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>已上传资源</h2>
+            <select id="filter-course" style="padding:6px 10px;border:1px solid #d9c9ba;border-radius:6px;background:#fff"></select>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>标题</th>
+                  <th>课程</th>
+                  <th>类型</th>
+                  <th>大小</th>
+                  <th>状态</th>
+                  <th>上传人</th>
+                  <th>时间</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="resources-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 账号管理 -->
+      <div id="tab-users" hidden>
+        <div class="panel">
+          <div class="panel-head">
+            <h2>新增账号</h2>
+            <span class="note">系统不开放自助注册，所有账号在此统一创建。</span>
+          </div>
+          <form id="create-user-form" class="form-grid">
+            <div class="form-row-2">
+              <label class="field">登录账号（字母/数字/._-）
+                <input type="text" name="username" required pattern="[a-zA-Z0-9._-]{2,64}" maxlength="64" placeholder="如：zhangsan 或 2026001">
+              </label>
+              <label class="field">显示姓名
+                <input type="text" name="display_name" required maxlength="100" placeholder="如：张三老师">
+              </label>
+            </div>
+            <div class="form-row-2">
+              <label class="field">角色
+                <select name="role">
+                  <option value="teacher">教师（可上传和管理自己的资源）</option>
+                  <option value="student">学生（前台浏览）</option>
+                  <option value="admin">管理员（全部权限）</option>
+                </select>
+              </label>
+              <label class="field">初始密码（至少 6 位）
+                <input type="text" name="password" required minlength="6" maxlength="128" placeholder="请设置并线下通知使用人">
+              </label>
+            </div>
+            <p id="create-user-status" class="status-msg" role="status"></p>
+            <div>
+              <button type="submit" class="btn solid">创建账号</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h2>账号列表</h2></div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>账号</th>
+                  <th>姓名</th>
+                  <th>角色</th>
+                  <th>状态</th>
+                  <th>创建时间</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="users-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 祝福墙管理 -->
+      <div id="tab-wishes" hidden>
+        <div class="panel">
+          <div class="panel-head">
+            <h2>首页祝福墙记录</h2>
+            <button type="button" class="btn light sm" id="refresh-wishes-btn">刷新</button>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>祝福内容</th>
+                  <th>展示次数</th>
+                  <th>提交时间</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="wishes-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 数据备份 -->
+      <div id="tab-backups" hidden>
+        <div class="panel">
+          <div class="panel-head">
+            <h2>SQLite 自动备份与快照</h2>
+            <button type="button" class="btn solid sm" id="trigger-backup-btn">立即创建备份</button>
+          </div>
+          <p id="backup-schedule-note" class="note" style="margin-bottom:12px">系统每天自动使用 SQLite 在线备份接口生成压缩快照（保留最近 30 份），不影响前台访问。</p>
+          <p id="backup-status" class="status-msg" role="status" style="margin-bottom:8px"></p>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>备份文件名</th>
+                  <th>压缩后大小</th>
+                  <th>创建时间</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="backups-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="course-assets/admin.js?v=20261224a"></script>
+</body>
+</html>

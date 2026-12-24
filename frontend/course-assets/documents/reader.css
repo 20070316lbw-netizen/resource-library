@@ -1,0 +1,86 @@
+:root {
+  color: #332725;
+  background: #fffdfa;
+  font: 16px/1.85 "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+body { margin: 0; }
+main { max-width: 900px; margin: auto; padding: clamp(14px, 4vw, 38px); }
+h1, h2, h3, h4 { color: #541818; line-height: 1.4; }
+h1 { font-size: clamp(22px, 4vw, 31px); margin: 0 0 16px; }
+h2 { font-size: 21px; margin-top: 2em; }
+h3 { font-size: 17px; margin-top: 1.4em; }
+h4 { font-size: 16px; margin-bottom: 0; }
+p { margin: 0.65em 0; }
+a { color: #862a29; text-underline-offset: 0.23em; }
+.centered { text-align: center; }
+.contents {
+  padding: 12px 16px;
+  margin: 16px 0 24px;
+  background: #f6ede2;
+  border: 1px solid #e6d9cd;
+  border-radius: 8px;
+}
+.contents summary { cursor: pointer; color: #862a29; font-weight: 700; }
+.contents ul { margin: 8px 0 0; padding-left: 20px; }
+[id], a[name] { scroll-margin-top: 12px; }
+img { max-width: 100%; height: auto; vertical-align: middle; }
+.table-scroll { overflow-x: auto; margin: 16px 0; }
+.table-scroll .table-scroll { margin: 8px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.91em; }
+.wide-table > table { min-width: var(--table-width); }
+th, td { border: 1px solid #ddcec1; padding: 6px 9px; vertical-align: top; }
+thead, th { background: #f8f0e7; }
+th p, td p { margin: 3px 0; }
+ul, ol { padding-inline-start: 25px; }
+.case-index-shortcut, .case-index a { font-weight: 650; }
+.case-index th:first-child, .case-index td:first-child { white-space: nowrap; }
+.case-index a:target { background: #f6ede2; }
+.case-index-return { font-size: 14px; margin-top: 4px; }
+h3[id^="case-"]:target {
+  background: #f6ede2;
+  border-inline-start: 3px solid #862a29;
+  padding: 6px 10px;
+}
+
+[hidden] { display: none !important; }
+.resource-index { margin: 24px 0; padding: 16px 20px; border: 1px solid #e6d9cd; border-radius: 10px; background: #fff8ee; }
+.resource-index h2 { margin: 0 0 8px; }
+.resource-index ol { display: grid; gap: 6px; list-style: none; padding: 0; }
+.resource-index li { padding: 6px 0; border-bottom: 1px solid #f0e6dd; }
+.resource-index small { display: block; color: #685750; }
+.isolated-case { margin-block: 30px; }
+.standalone-case .isolated-case { margin-block: 0; }
+.standalone-case .isolated-case > :is(h2, h3):first-child { margin: 0 0 12px; font-size: clamp(22px, 4vw, 32px); }
+.original-link { font-size: 15px; }
+
+.literature-reader .original-link { display: inline-block; margin-bottom: 16px; }
+.literature-reader .contents ul { margin-block: 0; }
+.literature-reader article + article { border-top: 1px solid #e6d9cd; margin-top: 32px; }
+.literature-reader article h2 { margin-top: 24px; }
+.literature-reader article h2:target { text-decoration: underline; text-underline-offset: 0.25em; }
+.literature-reader blockquote {
+  margin: 8px 0;
+  padding: 9px 16px;
+  border-inline-start: 3px solid #9e5148;
+  background: #f8f0e7;
+  font: 1.06em/1.85 "Songti SC", SimSun, serif;
+}
+.literature-reader blockquote p { margin: 0; }
+.literature-reader .sources { color: #685750; font-size: 0.875rem; }
+
+:root { color: #4e2429; background: #fefbfa; font-size: clamp(17px,1.65vw,19px); }
+main { max-width: 1160px; }
+h1, h2, h3, h4 { color: #5b1922; }
+h1 { font-size: clamp(31px,4.5vw,51px); }
+h2 { font-size: clamp(22px,3vw,34px); }
+h3 { font-size: clamp(19px,2.6vw,26px); }
+a, .contents summary { color: #86202d; }
+.contents, .resource-index, .literature-reader blockquote, h3[id^="case-"]:target { background: #fbf1f2; border-color: #e6c2c6; }
+.literature-reader article + article, th, td { border-color: #e7cccf; }
+thead, th, .case-index a:target { background: #f9eaec; }
+.resource-index small, .literature-reader .sources { color: #7a4c52; }
+
+.compact-analysis main { max-width: none; padding: clamp(10px,3vw,24px); }
+.compact-analysis .isolated-case { margin: 0; }

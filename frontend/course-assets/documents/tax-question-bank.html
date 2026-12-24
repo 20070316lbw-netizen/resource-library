@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>税法配套学习</title>
+  <link rel="stylesheet" href="tax-question-bank.css?v=20261216b">
+  <link rel="stylesheet" href="tax-sky.css?v=20261216b">
+  <script defer src="tax-question-data.js"></script>
+  <script defer src="tax-question-expanded.js"></script>
+  <script defer src="tax-knowledge-data.js"></script>
+  <script defer src="tax-knowledge-points.js"></script>
+  <script defer src="tax-knowledge-sources.js"></script>
+  <script defer src="tax-review.js"></script>
+  <script defer src="tax-foundation-source.js"></script>
+  <script defer src="tax-foundation-workbook-data.js"></script>
+  <script defer src="tax-foundation-pdf-data.js?v=20261216b"></script>
+  <script defer src="tax-foundation-notes-data.js?v=20261216b"></script>
+  <script defer src="tax-foundation.js?v=20261216b"></script>
+  <script defer src="../supplemental-materials.js"></script>
+  <script defer src="tax-application-scenarios.js"></script>
+  <script defer src="tax-application-pdf-data.js?v=20261216b"></script>
+  <script defer src="tax-application-guidance.js"></script>
+  <link rel="stylesheet" href="../tax-progress.css"><script defer src="../tax-progress.js?v=20261216b"></script>
+  <script defer src="tax-application-index.js?v=20261216b"></script>
+  <script defer src="tax-question-bank.js"></script>
+<script defer src="../engagement.js"></script></head>
+<body>
+  <header class="topbar">
+    <div class="frame topbar-inner">
+      <a class="back-link" href="../../hongxin-resource-library.html#course-tax-law">← 税法课程</a>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
+        <a class="source-link" href="tax-policy-reader.html">税法政策查询</a>
+        <a class="source-link" href="tax-knowledge.html">税法知识星图</a>
+      </div>
+    </div>
+  </header>
+  <main class="frame">
+    <section class="bank-cover" aria-labelledby="bank-title">
+      <div class="cover-copy">
+        <h1 id="bank-title">税法配套学习</h1>
+        <p class="cover-summary">按导图知识点做题，结合实务案例、课堂辩论与经典阅读练习判断。</p>
+      </div>
+      <img src="../covers/tax-question-bank.jpg" alt="" width="1440" height="810" fetchpriority="high">
+    </section>
+
+    <nav class="bank-layers" aria-label="税法学习模块">
+      <a href="#layer=foundation" data-layer="foundation"><strong>基础知识</strong><span>按知识点练习与闯关</span></a>
+      <a href="#layer=application" data-layer="application"><strong>综合应用题</strong><span>案例解析与课堂辩论</span></a>
+      <a href="#layer=extension" data-layer="extension"><strong>知识迁移</strong><span>经典阅读与元认知</span></a>
+      <a href="tax-practice.html"><strong>理实结合</strong><span>逐题练习办税与账务判断</span></a>
+    </nav>
+    <section class="bank-actions layer-tools" id="foundation-tools" aria-label="基础知识练习">
+      <a href="#layer=foundation" id="foundation-by-point">按知识点练习</a>
+      <a href="#layer=foundation&amp;lesson=1" id="foundation-by-lesson">按课次练习</a>
+      <a href="tax-challenge.html">开始闯关 →</a>
+    </section>
+    <section class="foundation-bank" id="foundation-bank" aria-labelledby="foundation-heading" hidden>
+      <header><div><h2 id="foundation-heading">知识点题库</h2><p id="foundation-summary"></p></div><a href="tax-knowledge.html" id="foundation-map-link">打开思维导图 →</a></header>
+      <div class="foundation-filters">
+        <label>导图章节<select id="foundation-chapter" aria-controls="foundation-results"></select></label>
+        <label>知识点<select id="foundation-point" aria-controls="foundation-results"></select></label>
+        <label>题目来源<select id="foundation-source" aria-controls="foundation-results"></select></label>
+        <label>搜索题目<input id="foundation-search" type="search" placeholder="输入题干、税种或知识点" autocomplete="off" aria-controls="foundation-results"></label>
+      </div>
+      <div id="foundation-notes-container" class="foundation-notes-wrap"></div>
+      <p id="foundation-count" role="status"></p>
+      <ul id="foundation-results" class="foundation-results"></ul>
+      <nav class="lesson-pages" id="foundation-pages" aria-label="题目分页">
+        <button type="button" id="foundation-prev">← 上一页</button><span id="foundation-page"></span><button type="button" id="foundation-next">下一页 →</button>
+      </nav>
+    </section>
+    <section class="application-index" id="application-tools" aria-labelledby="analysis-title" hidden>
+      <header class="analysis-header"><div><h2 id="analysis-title" tabindex="-1">相关问题解析</h2><p id="analysis-total"></p></div>
+        <div class="bank-actions"><a href="#layer=discussion">进入课堂辩论赛 →</a><button type="button" class="analysis-primary" id="start-analysis-round">开始闯关 · 每轮 3 题</button></div></header>
+      <div id="analysis-filter" class="analysis-filter" role="group" aria-label="选择解析税种"></div>
+      <div id="analysis-content" class="analysis-workspace">
+        <aside aria-label="选择实务问题">
+          <label class="analysis-search">搜索问题<input type="search" id="analysis-query" placeholder="例如：发票、股权或留抵退税"></label>
+          <p id="analysis-count" role="status"></p>
+          <ul id="analysis-results" class="analysis-results"></ul>
+        </aside>
+        <article class="analysis-question" id="analysis-question" aria-live="polite"></article>
+      </div>
+    </section>
+    <section class="extension-library" id="extension-library" aria-labelledby="extension-title" hidden>
+      <h2 id="extension-title">从经典文学读税法</h2>
+      <div class="literature-links">
+        <a href="tax-shijing.html"><strong>跟着诗经去旅行</strong><span>从《七月》《大田》《硕鼠》《北山》理解税制。</span><span aria-hidden="true">→</span></a>
+        <a href="tax-four-classics.html"><strong>四大名著中的税法故事</strong><span>读故事，判断经营所得、旧物交易与利息所得。</span><span aria-hidden="true">→</span></a>
+        <a href="tax-classical-poetry.html"><strong>古诗词与税法的邂逅</strong><span>从《观刈麦》《卖炭翁》等作品进入税法场景。</span><span aria-hidden="true">→</span></a>
+        <a href="#layer=metacognition"><strong>元认知与迁移练习</strong><span>说明判断依据，并将思路迁移到新问题。</span><span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+    <section class="foundation-bank" id="discussion-heading" hidden><header><h2>课堂辩论赛</h2><a href="#layer=application">返回综合应用题 →</a></header>
+      <p>选定课次和议题，正反方分别陈述依据并互相质询。评议时核对事实、适用规则和理由，最后提交个人判断。</p></section>
+    <section class="foundation-bank" id="metacognition-heading" hidden><header><h2>元认知与迁移练习</h2><a href="#layer=extension">返回知识迁移 →</a></header>
+      <p>写下你怎样作出判断、忽略了什么条件，再用同一方法处理一个变化后的情境。</p></section>
+    <section class="workspace" id="bank-workspace" aria-label="浏览题库">
+      <aside class="lesson-panel" id="case-practice" aria-labelledby="lesson-index-title">
+        <h2 id="lesson-index-title">课次目录</h2>
+        <div id="lesson-index"></div>
+      </aside>
+      <div class="question-panel">
+        <div class="toolbar">
+          <form id="bank-search" role="search">
+            <label for="keywords" class="visually-hidden">搜索题目</label>
+            <input type="search" id="keywords" placeholder="搜索题目，例如发票" autocomplete="off">
+            <button type="reset" id="clear-search" hidden>清除</button>
+          </form>
+        </div>
+        <div class="lesson-heading" id="lesson-heading">
+          <div>
+            <p class="current-unit" id="current-unit"></p>
+            <h2 id="current-title" tabindex="-1"></h2>
+          </div>
+          <a id="lesson-reading" target="_blank" rel="noopener">配套教案 ↗</a>
+        </div>
+        <section class="question-list" aria-label="当前题目">
+          <div class="question-controls">
+            <p id="question-status" role="status"></p>
+            <button class="draw-button" type="button" id="draw-question">投屏抽题</button>
+          </div>
+          <div id="questions"></div>
+        </section>
+        <nav id="lesson-pages" class="lesson-pages" aria-label="切换课次">
+          <button type="button" id="previous-lesson">← 上一课</button>
+          <button type="button" id="next-lesson">下一课 →</button>
+        </nav>
+      </div>
+    </section>
+
+    <details class="bank-guide">
+      <summary>题库使用说明与来源</summary>
+      <div id="source-guide"></div>
+    </details>
+    <footer class="bank-footer">题目、参考答案与破题提示沿用原稿。涉及税率、优惠和申报时，请按授课年度核对适用政策。</footer>
+    <noscript>交互题库需要启用 JavaScript。</noscript>
+  </main>
+  <dialog id="foundation-detail" aria-labelledby="foundation-question-title">
+    <div class="projection-tools"><p>知识点练习</p><form method="dialog"><button type="submit">关闭 <span aria-hidden="true">×</span></button></form></div>
+    <div class="projection-body" id="foundation-question"></div>
+  </dialog>
+
+  <dialog id="projection" aria-labelledby="projection-title">
+    <div class="projection-tools">
+      <h2 id="projection-title">课堂投屏</h2>
+      <div>
+        <button type="button" id="draw-again">换一题</button>
+        <form method="dialog"><button type="submit" autofocus>关闭</button></form>
+      </div>
+    </div>
+    <div class="projection-body">
+      <p class="current-unit" id="projection-topic"></p>
+      <div id="projected-question"></div>
+    </div>
+  </dialog>
+<script defer src="../knowledge-audio.js"></script>
+</body>
+</html>

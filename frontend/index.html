@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>课程思政资源库｜湖南信息学院管理学院</title>
+<meta name="description" content="湖南信息学院管理学院课程思政资源库，收录课程教学大纲、教案、案例、思政微课与实训。">
+<style>
+:root{--ink:#302421;--muted:#6d5f57;--red:#862a29;--dark:#541818;--gold:#e5b983;--line:#e6d9cd;--paper:#f8f4ee;--white:#fffdf9;--serif:"Songti SC","Noto Serif CJK SC","SimSun",serif;--sans:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.65 var(--sans)}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #aa5a25;outline-offset:4px}
+button:disabled{cursor:default}
+.wrap{width:min(1200px,calc(100% - 88px));margin-inline:auto}
+.top{position:sticky;top:0;z-index:5;background:var(--white);border-bottom:1px solid #e6d8cb}
+.top-inner{min-height:75px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:13px;font-weight:750;line-height:1.28;white-space:nowrap}
+.brand small{display:block;color:var(--muted);font-size:12px;letter-spacing:.07em;margin-top:5px;font-weight:500}
+.seal{display:grid;place-items:center;background:var(--red);color:#fff3db;border:3px double #f0c699;border-radius:50%;width:41px;height:41px;flex:none;font:700 19px var(--serif)}
+nav{display:flex;gap:25px;align-items:center;font-size:14px;white-space:nowrap}
+nav a{padding:25px 0;position:relative}
+nav a:hover,nav a.active{color:var(--red)}
+nav a.active::after{position:absolute;content:"";height:2px;background:var(--red);bottom:0;left:0;right:0}
+.hero{background:#460e12;border-bottom:3px solid #a56d43;color:#fff4df;position:relative;isolation:isolate;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(90deg,#431014 0%,rgba(67,16,20,.96) 19%,rgba(67,16,20,.73) 39%,rgba(67,16,20,.08) 78%),var(--hero-image,radial-gradient(ellipse at 74% 56%,#9e5632,#5b1917 60%,#370b10));background-size:cover;background-position:center,center 56%}
+.hero-inner{min-height:436px;display:flex;align-items:center;position:relative;padding-block:55px}
+.kicker{margin:0;color:#edc899;font-size:14px;letter-spacing:.15em;font-weight:600;display:flex;align-items:center;gap:12px}
+.kicker::before{content:"";width:28px;height:1px;background:currentColor}
+h1,h2,h3,p{margin:0}
+h1{font-family:var(--serif);font-size:clamp(49px,6.1vw,88px);line-height:1.12;letter-spacing:.035em;margin:19px 0 17px;font-weight:900;text-shadow:0 2px 20px #38110f55}
+h1 span{display:block;color:#f1c48b}
+.hero p.lead{font-size:16px;color:#fae3c9;max-width:440px;line-height:1.8}
+.actions{display:flex;gap:12px;margin-top:25px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 18px;font-size:14px;line-height:1.35;border-radius:6px;border:1px solid transparent;font-weight:650}
+.btn:hover{filter:brightness(.93)}
+.primary{background:#e8bc83;color:#371710}
+.hero-actions .primary{gap:12px}
+@media(max-width:510px){.hero-actions .primary{flex-basis:100%;justify-content:space-between}}
+.solid{background:var(--red);color:white}
+.light{background:var(--white);border-color:var(--line);color:var(--red)}
+.illustration-note{position:absolute;right:0;bottom:19px;color:#ffebcf;font-size:12px;letter-spacing:.08em;background:#371211aa;padding:4px 8px;border-radius:3px}
+.series-strip{background:#fffaf2;border-bottom:1px solid var(--line)}
+.series-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.series-tile{background:transparent;text-align:left;border:0;border-left:1px solid var(--line);color:var(--ink);display:flex;align-items:center;gap:13px;padding:21px 16px}
+.series-tile:last-child{border-right:1px solid var(--line)}
+.series-tile:hover{background:#f6eadb}
+.series-tile strong,.series-tile small{display:block}
+.series-tile small{font-size:13px;color:var(--muted);margin-top:3px}
+.icon{width:37px;height:37px;display:grid;place-items:center;border-radius:8px;background:var(--series-bg,#f4e3d8);color:var(--series-color,#882925);font:700 19px var(--serif);flex:none}
+ .featured{padding-block:42px;border-bottom:1px solid var(--line);background:#f3eadf}
+ .featured-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+ .featured-card{display:flex;flex-direction:column;align-items:start;gap:10px;padding:19px 23px;background:var(--white);border:1px solid var(--line);border-left:3px solid var(--series-color);border-radius:8px}
+ .featured-card h3{color:var(--series-color);font-size:21px}
+ .featured-card p{color:var(--muted);font-size:15px}
+ .featured-card .card-end{width:100%}
+ .features-list{display:flex;flex-wrap:wrap;gap:6px 14px;padding:0;margin:0 0 5px;list-style:none;font-size:13px}
+ .features-list li{color:var(--series-color);background:var(--series-bg);border-radius:4px;padding:2px 8px}
+.library{padding-block:52px 60px}
+.section-label{color:var(--red);font-size:13px;letter-spacing:.13em;font-weight:750;margin-bottom:6px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:23px}
+h2{font:800 clamp(28px,4.2vw,40px)/1.22 var(--serif);color:var(--dark)}
+.section-head p{margin-top:8px;color:var(--muted)}
+.search{width:min(340px,100%);display:flex;align-items:center;gap:9px;background:var(--white);border:1px solid var(--line);border-radius:8px;padding:0 12px;flex-shrink:0}
+.search span{font-size:21px;color:var(--red)}
+.search input{width:100%;min-width:0;background:transparent;border:0;padding:11px 1px;color:var(--ink);font-size:14px}
+.search input:focus{outline:none}
+.search:focus-within{outline:2px solid #aa5a25;outline-offset:3px}
+.filters{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.filters button{padding:6px 13px;border:1px solid var(--line);border-radius:5px;background:var(--white);color:var(--muted);font-size:14px}
+.filters button:hover,.filters button[aria-pressed=true]{color:white;background:var(--red);border-color:var(--red)}
+.result{margin-left:auto;color:var(--muted);font-size:13px}
+.course-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.course{display:flex;flex-direction:column;min-width:0;background:var(--white);border:1px solid var(--line);border-top:3px solid var(--series-color);border-radius:9px;padding:18px 19px 14px;transition:box-shadow .2s}
+.course:hover{box-shadow:0 6px 20px #55261610}
+.course-top,.card-end{display:flex;align-items:center;justify-content:space-between;gap:9px}
+.course .badge{color:var(--series-color);background:var(--series-bg);border-radius:4px;padding:2px 8px;font-size:13px}
+.course h3{margin:12px 0 4px;font-size:20px;line-height:1.4}
+.course p{color:var(--muted);font-size:14px;margin-bottom:14px}
+.card-end{margin-top:auto;border-top:1px solid #eee3d7;padding-top:10px;font-size:13px;color:var(--muted)}
+.link-button{padding:4px 0;border:0;background:none;color:var(--red);font-size:14px;font-weight:700}
+.link-button:hover{text-decoration:underline}
+.empty{grid-column:1/-1;background:var(--white);padding:36px;border:1px dashed #cdbbae;border-radius:8px;text-align:center;color:var(--muted)}
+.guides{padding:47px 0 55px}
+.guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:21px}
+.guide{background:var(--white);border:1px solid var(--line);padding:20px;border-radius:8px}
+.guide p{color:var(--muted);margin:5px 0 12px}
+footer{background:#54191b;color:#f7dfc4;padding:23px 0;font-size:14px}
+.foot-inner{display:flex;flex-direction:column;align-items:center;gap:14px}
+.site-footer .footer-links{justify-content:center;text-align:center}
+dialog{max-width:min(660px,calc(100% - 26px));width:100%;max-height:calc(100dvh - 45px);padding:0;border:1px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink)}
+dialog::backdrop{background:#26100eb9}
+.modal-head{display:flex;gap:15px;align-items:start;justify-content:space-between;padding:18px 23px;border-bottom:1px solid var(--line);background:#f7eadb;position:sticky;top:0;z-index:1}
+.modal-head h2{font-size:26px}
+.close{line-height:1;border:1px solid var(--line);background:var(--white);color:var(--red);font-size:22px;width:34px;height:34px;border-radius:6px;flex:none}
+.modal-body{padding:21px 23px 26px}
+ dialog.wide-view{max-width:min(1000px,calc(100% - 26px))}
+.resource-list{display:grid;gap:9px;margin-top:16px}
+ .resource-row{text-align:left;border:1px solid var(--line);border-radius:6px;background:#fff9f0;padding:10px 12px;color:var(--ink)}
+.resource-row:hover{border-color:var(--red)}
+.resource-row span{display:block;color:var(--red);font-size:13px;margin-bottom:2px}
+ .reader-tools{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;margin-bottom:10px}
+ .document-reader{display:block;width:100%;height:min(69dvh,780px);border:1px solid var(--line);border-radius:7px;background:var(--white)}
+ .video-player{display:block;width:100%;max-height:68dvh;border-radius:7px;background:#231818}
+ .media-status{margin-top:8px;color:var(--red);font-size:14px}
+.lesson h3{font-size:16px;color:var(--red);margin-top:16px;margin-bottom:4px}
+.lesson ol,.lesson ul{margin:4px 0 14px;padding-left:23px}
+.lesson p{white-space:pre-line}
+.form-stack{display:grid;gap:10px}
+.form-stack label{display:grid;gap:4px}
+.form-stack select{max-width:100%;border:1px solid var(--line);border-radius:5px;padding:8px;background:#fffaf2;color:var(--ink)}
+.form-stack button{justify-self:start}
+#lesson-plan{margin-top:15px}
+@media(max-width:1020px){nav{gap:15px}.wrap{width:min(100% - 48px,1200px)}.series-tile{padding:16px 9px;gap:8px}.series-tile small{font-size:12px}}
+@media(max-width:780px){.top-inner{flex-direction:column;align-items:flex-start;gap:0;min-height:0;padding-top:10px}.top .wrap{width:calc(100% - 28px)}nav{width:100%;overflow-x:auto;gap:19px}nav a{padding:10px 0}.course-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.series-grid{grid-template-columns:1fr 1fr}.series-tile{border:0;border-bottom:1px solid var(--line)}.series-tile:nth-child(odd){border-right:1px solid var(--line)}.series-tile:last-child{border-right:0}.hero::before{background-position:center,60% center}.section-head{align-items:flex-start;flex-direction:column;gap:13px}.search{width:100%}}
+@media(max-width:510px){html{scroll-padding-top:106px}.wrap{width:calc(100% - 28px)}.hero-inner{min-height:380px;padding:34px 0 50px}.hero::before{background-image:linear-gradient(90deg,#431014ee,#43101466 73%,#43101422),var(--hero-image,radial-gradient(ellipse at 74% 56%,#9e5632,#5b1917 60%,#370b10))}.kicker{font-size:12px}.hero h1{font-size:51px}.hero p.lead{font-size:14px}.illustration-note{bottom:8px}.course-grid,.guide-grid{grid-template-columns:1fr}.result{margin-left:0;width:100%}.library{padding-block:35px 40px}}
+ @media(max-width:800px){.featured{padding-block:31px}.featured-grid{grid-template-columns:1fr}.featured-card{padding:16px}}
+ @media(max-width:640px){.modal-head{padding:14px}.modal-head h2{font-size:22px}.modal-body{padding:14px}.document-reader{height:65dvh}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="course-assets/course-pages.css">
+<link rel="stylesheet" href="course-assets/tax-progress.css">
+<link rel="stylesheet" href="course-assets/showcase.css">
+<link rel="stylesheet" href="course-assets/sky-library.css?v=20261221d">
+<link rel="stylesheet" href="course-assets/auth-ui.css?v=20261224a">
+</head>
+<body data-media="video">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="#home"><span class="seal" aria-hidden="true">信</span><span>课程思政资源库<small>湖南信息学院 · 管理学院</small></span></a>
+    <nav aria-label="主导航">
+      <a class="active" href="#home">首页</a><a href="#ethics-hub">思政专题</a><a href="#resources" data-visit>课程资源</a><a href="#exemplars" data-visit>典型人物</a><a href="#analytics" data-visit>效能分析</a><a href="#guides">教与学</a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" id="presentation-toggle" class="header-button" aria-pressed="false" hidden>全屏展示</button>
+      <a class="header-button" id="nav-admin-link" href="admin.html" hidden>管理后台</a>
+      <button type="button" class="header-button header-auth" id="nav-auth-btn" data-auth-open>登录</button>
+    </div>
+  </div>
+  <div class="reading-progress" aria-hidden="true"></div>
+</header>
+<noscript><p class="wrap">请启用 JavaScript，再使用课程目录、思政专题和互动练习。</p></noscript>
+<main id="home">
+  <section id="overview" aria-labelledby="headline" data-view="home">
+    <div class="sky-hero">
+      <div class="home-hero-frames" aria-hidden="true">
+        <div class="home-hero-frame home-hero-red is-current"><img src="course-assets/covers/home-silk.jpg" alt="" fetchpriority="high"></div>
+        <div class="home-hero-frame home-hero-campus"><img src="course-assets/covers/home-campus.jpg" alt=""></div>
+        <div class="home-hero-frame home-hero-bridge"><img src="course-assets/covers/home-bridge.jpg" alt=""></div>
+        <div class="home-hero-frame home-hero-blue"><img src="course-assets/covers/sky-lake.jpg" alt=""></div>
+      </div>
+      <div class="wrap sky-intro">
+        <p class="section-label">湖南信息学院 · 管理学院</p>
+        <h1 id="headline">管理报国<span>信创未来</span></h1>
+        <p class="home-hero-description">从思政元素进入专业案例，讨论责任、规则与实践。</p>
+        <div class="actions">
+          <a class="btn solid" href="#ethics-hub?element=" data-visit>浏览思政案例 <span aria-hidden="true">→</span></a>
+          <a class="btn light" id="browse" href="#home-series">了解四个系列 <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="home-hero-controls" id="home-hero-controls" role="group" aria-label="首页图片轮播" hidden>
+          <button type="button" class="home-slide" aria-label="红绸山河" aria-current="true"></button>
+          <button type="button" class="home-slide" aria-label="湖南信息学院校园实景"></button>
+          <button type="button" class="home-slide" aria-label="暮色大桥"></button>
+          <button type="button" class="home-slide" aria-label="蓝天湖景"></button>
+          <button type="button" id="home-hero-toggle">暂停</button>
+        </div>
+      </div>
+    </div>
+    <section class="home-overview-band" aria-labelledby="intro-heading">
+      <div class="wrap home-overview">
+        <div class="home-meta-bar">
+          <div class="home-meta-now">
+            <time id="today-date"></time>
+            <span class="home-meta-sep" aria-hidden="true">·</span>
+            <a id="today-weather" href="https://open-meteo.com/" target="_blank" rel="noopener">正在查询长沙天气…</a>
+          </div>
+          <div class="home-meta-history">
+            <span class="home-meta-tag">历史上的今天</span>
+            <a id="today-history" target="_blank" rel="noopener"></a>
+          </div>
+        </div>
+        <div class="home-overview-grid">
+          <div class="library-intro">
+            <div class="library-intro-body">
+              <h2 id="intro-heading">资源库简介</h2>
+              <p>湖南信息学院管理学院以红色信息文化为价值引领，以「信息+」为能力主轴，将李白烈士「永不消逝的电波」精神融入管理、财经、工程和数字技术专业课程，培养兼具家国情怀、专业伦理与创新能力的管理人才。</p>
+            </div>
+            <section class="intro-film home-intro-film" aria-labelledby="library-intro-film-title" data-ka-ignore>
+              <h3 id="library-intro-film-title">资源库怎么用</h3>
+              <video aria-labelledby="library-intro-film-title" controls playsinline preload="none"
+                width="1920" height="1080" poster="course-assets/videos/introductions/library-overview.jpg">
+                <source src="course-assets/videos/introductions/library-overview.mp4" type="video/mp4">
+                当前浏览器不支持播放此视频。
+              </video>
+            </section>
+            <div class="home-metrics" aria-label="资源库核心数据">
+              <div class="home-metric">
+                <strong id="visit-count" class="metric-value">203,122</strong>
+                <span class="metric-label">累计访问人次</span>
+              </div>
+              <div class="home-metric">
+                <strong class="metric-value">120<span class="metric-unit">+</span></strong>
+                <span class="metric-label">精选思政案例</span>
+              </div>
+              <div class="home-metric">
+                <strong class="metric-value">4<span class="metric-unit">大系列</span></strong>
+                <span class="metric-label">覆盖经管与信创专业</span>
+              </div>
+            </div>
+          </div>
+          <aside class="blindbox-card" aria-label="每日一练与课程盲盒">
+            <div class="blindbox-head">
+              <p class="blindbox-kicker"><span aria-hidden="true">✦</span>每日一练 · 课程盲盒</p>
+              <h3 class="blindbox-title">今日思政微案例</h3>
+              <p class="blindbox-desc">从一个真实案例出发，随机抽取一门课的练习。</p>
+            </div>
+            <div class="blindbox-result" id="ticket-result" role="status" aria-live="polite">
+              <p class="blindbox-placeholder">点击下方按钮，随机抽取一道经管或信创课程思政案例思考题。</p>
+            </div>
+            <div class="blindbox-actions">
+              <button type="button" id="ticket-draw" class="blindbox-btn">开启今日盲盒 <span aria-hidden="true">→</span></button>
+            </div>
+            <section class="blindbox-wishes" aria-labelledby="wishes-title" data-ka-ignore>
+              <h4 id="wishes-title">给下一位同学的祝福</h4>
+              <blockquote id="daily-motto" aria-label="今日激励语">今天弄懂一个问题，就比昨天前进了一步。</blockquote>
+              <form id="wish-form">
+                <label for="wish-message">写一句给其他同学的鼓励</label>
+                <textarea id="wish-message" name="message" rows="2" maxlength="120" required
+                  aria-describedby="wish-hint" placeholder="愿你今天解开一道困扰已久的题。"></textarea>
+                <p id="wish-hint">匿名分享，最多 120 字。你的祝福可能出现在下一位访客的首页。</p>
+                <button type="submit">送出祝福</button>
+                <p id="wish-status" role="status"></p>
+              </form>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </section>
+    <section class="home-series" id="home-series" aria-labelledby="home-series-title">
+      <div class="wrap">
+        <header class="home-series-head">
+          <h2 id="home-series-title">四大系列</h2>
+          <p class="home-series-subtitle">立足经管与信创专业特色，构建四大课程思政育人矩阵</p>
+        </header>
+        <div class="home-series-grid" id="home-course-groups"></div>
+      </div>
+    </section>
+  </section>
+  <section class="library" id="resources" data-view="resources" hidden aria-labelledby="resource-heading">
+    <div class="wrap">
+      <header class="sky-heading catalog-intro">
+        <div><h2 id="resource-heading" tabindex="-1">课程资源</h2><p>按课程查找教案、视频、案例和实训资料。</p></div>
+        <label class="search"><span aria-hidden="true">⌕</span><input id="query" type="search" placeholder="搜索课程、资源或关键词" aria-label="搜索课程、资源或关键词"></label>
+      </header>
+      <p class="empty" id="resource-load-hint">课程目录尚未加载。请在解压后的文件夹中用 Edge 或 Chrome 打开首页，并确认同一目录里有完整的 course-assets 文件夹。</p>
+      <div class="catalog-layout">
+        <aside class="catalog-sidebar" aria-labelledby="catalog-series-title">
+          <h3 id="catalog-series-title">课程系列</h3>
+          <div class="series-grid" id="series-grid" role="group" aria-label="按课程系列筛选"></div>
+        </aside>
+        <div class="catalog-results">
+          <article class="series-introduction" id="series-introduction" aria-live="polite"></article>
+          <div class="filters" id="filters" aria-label="课程筛选结果"></div>
+          <div class="course-grid" id="course-grid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="featured" id="showcase" data-view="showcase" hidden aria-labelledby="featured-heading">
+    <div class="wrap">
+      <header class="sky-heading" id="learning-title">
+        <div><h2 id="featured-heading">学以致用</h2><p>先选科目，再浏览该课程的练习与案例。</p></div>
+      </header>
+      <div id="learning-subjects"></div>
+      <div class="learning-extras">
+
+    <div class="wrap home-pulse">
+      <section class="overview-stats" aria-label="资源库和学习记录">
+        <div><span>您已学习</span><strong id="study-minutes">0</strong><span>分钟</span></div>
+      </section>
+      <aside class="home-recommendations" aria-labelledby="recommendation-title">
+        <div><h2 id="recommendation-title">你今日可能感兴趣</h2><p id="recommendation-reason"></p></div>
+        <div id="recommended-courses"></div>
+      </aside>
+    </div>
+      </div>
+      <div id="learning-studio" hidden></div>
+    </div>
+  </section>
+  <section class="ethics-hub" id="ethics-hub" data-view="ethics-hub" hidden aria-labelledby="hub-title">
+    <div class="wrap">
+      <header class="showcase-heading">
+        <h2 id="hub-title">思政专题</h2>
+        <p>从思政元素进入案例，也可结合课程继续筛选。</p>
+      </header>
+      <section class="home-theory" aria-labelledby="home-theory-title">
+          <div>
+            <h3 id="home-theory-title">习近平新时代中国特色社会主义思想</h3>
+            <p>结合专业案例，学习全面依法治国、高质量发展和人与自然和谐共生。<a class="home-theory-source" href="https://he.mof.gov.cn/zt4/dj/xxyd/202307/t20230727_3898873.htm" target="_blank" rel="noopener">学习纲要解读 <span aria-hidden="true">↗</span></a></p>
+          </div>
+          <ul>
+            <li><a href="#ethics-hub?element=法治与合规" data-visit>习近平法治思想 <span aria-hidden="true">↗</span></a></li>
+            <li><a href="#ethics-hub?element=创新与自主可控" data-visit>习近平经济思想 <span aria-hidden="true">↗</span></a></li>
+            <li><a href="#ethics-hub?element=生态文明与绿色发展" data-visit>习近平生态文明思想 <span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </section>
+      <section class="ethics-map" aria-labelledby="ethics-map-title">
+        <header class="ethics-map-head">
+          <h3 id="ethics-map-title">思政元素思维导图</h3>
+          <span class="ethics-map-hint">点击标签可快速筛选下方案例</span>
+        </header>
+        <div id="hub-map" class="hub-map"></div>
+      </section>
+      <div class="hub-panel">
+        <div class="hub-panel-head">
+          <h3 id="hub-case-title" tabindex="-1">案例与实训</h3>
+          <div class="hub-controls">
+            <label class="hub-filter"><span>课程</span><select id="hub-course"><option value="">全部课程</option></select></label>
+            <label class="hub-filter"><span>思政元素</span><select id="hub-element"><option value="">全部思政元素</option></select></label>
+          </div>
+        </div>
+        <ul id="hub-results" aria-label="案例结果"></ul>
+        <div class="hub-footer">
+          <p id="hub-count" class="hub-pagination-meta" role="status" aria-live="polite"></p>
+          <div class="hub-pages"><button type="button" class="btn light" id="hub-prev">上一页</button><button type="button" class="btn light" id="hub-next">下一页</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="guides" id="guides" data-view="guides" hidden aria-labelledby="guide-title">
+    <div class="wrap">
+      <header class="showcase-heading" data-reveal>
+        <h2 id="guide-title">教与学</h2>
+        <p>备课、讨论、作答与复盘，从对应的工具开始。</p>
+      </header>
+      <section class="teaching-map" aria-labelledby="teaching-map-title">
+        <header><div><h3 id="teaching-map-title">课程教学地图</h3><p>选择课程，按课次或教学单元打开相应教案。</p></div>
+          <label>选择课程<select id="teaching-course"></select></label></header>
+        <div id="teaching-lessons"></div>
+      </section>
+      <div class="teaching-grid">
+        <div class="guide-grid">
+          <article class="guide" data-reveal><span class="tool-icon" aria-hidden="true">教</span><div><h3>思政资源应用与建议</h3><p>按章节选案例，安排情境讨论、专业判断与课堂评价。</p></div><button type="button" class="link-button" data-guide="teacher" aria-label="查看思政资源应用与建议"><span aria-hidden="true">↗</span></button></article>
+          <article class="guide" data-reveal><span class="tool-icon" aria-hidden="true">学</span><div><h3>学生学习指南</h3><p>独立作答、对照参考要点，并记录你的判断依据。</p></div><button type="button" class="link-button" data-guide="student" aria-label="查看学生指南"><span aria-hidden="true">↗</span></button></article>
+          <article class="guide" data-reveal><span class="tool-icon" aria-hidden="true">研</span><div><h3>教学设计模板</h3><p>用一项课程资源，生成可用于备课的 30 分钟课堂提纲。</p></div><button type="button" class="link-button" data-guide="plan" aria-label="打开教学设计模板"><span aria-hidden="true">↗</span></button></article>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="exemplars" data-view="exemplars" class="exemplars-hub" hidden>
+    <div class="wrap">
+      <div class="sky-heading">
+        <div>
+          <span class="eyebrow">古今垂范 · 经管财会楷模志</span>
+          <h2>典型人物</h2>
+          <p>纵览从先秦商圣到当代学界泰斗的十八位管理、财务与会计杰出人物，感悟专业风骨与家国情怀。</p>
+        </div>
+      </div>
+      <div id="exemplars-root"></div>
+    </div>
+  </section>
+  <section id="analytics" data-view="analytics" class="analytics-hub" hidden>
+    <div class="wrap">
+      <div class="sky-heading">
+        <div>
+          <span class="eyebrow">数据洞察 · 建设与使用全景</span>
+          <h2>效能分析</h2>
+          <p>实时联动资源库访问量与课程建设台账，呈现访问趋势、热门课程分布与全库资源覆盖情况。</p>
+        </div>
+      </div>
+      <div id="analytics-root"></div>
+    </div>
+  </section>
+</main>
+<main id="course-page" hidden></main>
+<footer class="site-footer">
+  <div class="wrap foot-inner">
+    <a class="brand" href="#home"><span class="seal" aria-hidden="true">信</span><span>课程思政资源库<small>湖南信息学院 · 管理学院</small></span></a>
+    <div class="footer-links"><a href="#ethics-hub">思政专题</a><a href="#resources" data-visit>课程资源</a><a href="#exemplars" data-visit>典型人物</a><a href="#analytics" data-visit>效能分析</a><a href="#guides">教与学</a><a href="#home">回到顶部 ↑</a></div>
+  </div>
+</footer>
+<dialog id="detail" aria-labelledby="modal-title">
+  <header class="modal-head"><h2 id="modal-title"></h2><button class="close" aria-label="关闭详情" type="button">×</button></header>
+  <div class="modal-body" id="modal-body"></div>
+</dialog>
+<script src="course-assets/tax-cases.js"></script>
+<script src="course-assets/teaching-casebooks.js"></script>
+<script src="course-assets/school-videos.js"></script>
+<script src="course-assets/tax-planning-casebook.js"></script>
+<script src="course-assets/tendering-materials.js"></script>
+<script src="course-assets/course-themes.js?v=20261216b"></script>
+<script src="course-assets/course-pathways.js"></script>
+<script src="course-assets/course-public-materials.js?v=20261216c"></script>
+<script src="course-assets/teaching-index-data.js"></script>
+<script src="course-assets/teaching-map.js"></script>
+<script src="course-assets/tax-progress.js?v=20261216e"></script>
+<script src="course-assets/china-map-data.js?v=20261216d"></script>
+<script src="course-assets/china-region-stories.js?v=20261216e"></script>
+<script src="course-assets/tax-portrait.js?v=20261216e"></script>
+<script src="course-assets/course-pages.js?v=20261221d"></script>
+<script src="course-assets/learning.js"></script>
+<script src="course-assets/supplemental-materials.js?v=20261216c"></script>
+<script src="course-assets/ethics.js"></script>
+<script src="course-assets/showcase.js"></script>
+<script src="course-assets/engagement.js?v=20261221"></script>
+<script src="course-assets/visits.js?v=20261216b"></script>
+<script src="course-assets/debate-topics-data.js?v=20261216c"></script>
+<script src="course-assets/sky-home.js?v=20261216b"></script>
+<script src="course-assets/home-today.js"></script>
+<script src="course-assets/tax-planning-quiz-data.js"></script>
+<script src="course-assets/securities-quiz-data.js?v=20261216c"></script>
+<script src="course-assets/learning-studio.js?v=20261216c"></script>
+<script src="course-assets/exemplars-data.js?v=20261216b"></script>
+<script src="course-assets/exemplars.js?v=20261216b"></script>
+<script src="course-assets/analytics.js?v=20261216c"></script>
+<script>
+
+const series = [
+  { id: "management", name: "智管强国", subtitle: "组织治理与管理责任", mark: "治", color: "#862d2a", background: "#f4e3df" },
+  { id: "finance", name: "财资安国", subtitle: "财经诚信与风险防控", mark: "诚", color: "#8e2938", background: "#f8e9e5" },
+  { id: "engineering", name: "工程筑国", subtitle: "工程质量与廉洁治理", mark: "筑", color: "#783043", background: "#f8ebea" },
+  { id: "digital", name: "信创兴国", subtitle: "数字伦理与自主创新", mark: "创", color: "#8c3944", background: "#fbefed" }
+];
+
+// Each sample contains a scenario, a classroom discussion prompt and a deliverable.
+const caseTopics = [
+  ["management", "管理学原理", "科学决策 · 组织责任 · 以人为本", [
+    ["案例研读", "推荐算法改版后的投诉", "某企业上线更激进的排班推荐，平均到岗率提高，但兼职员工报告频繁被打乱休息。", "除了到岗率，公司还应考虑哪些员工权益和组织成本？", "用决策矩阵比较维持、调整和暂停三个方案。"],
+    ["课堂研讨", "台风停运时的运营决策", "受恶劣天气影响，仓库面临交付违约风险，部分员工表示愿意继续上岗。", "谁应该参与决策？哪些安全条件应当写入停工规则？", "制定一份面向员工、客户和承运商的行动清单。"],
+    ["情境实训", "组织目标与绩效指标", "客服团队按结单速度排名。新指标生效后，结单更快，但相同问题的重复投诉增多。", "哪个指标诱发了行为变化？如何用可验证的方式完善考核？", "选出三项能同时评价效率与服务质量的指标，说明取数方式。"]
+  ]],
+  ["management", "公司战略与风险管理", "战略选择 · 自主创新 · 合规经营", [
+    ["案例研读", "关键部件断供下的战略选择", "一家制造企业关键部件依赖单一供应商，合同即将到期，备选产品性能略逊。", "短期保供和长期自主研发分别承担什么风险？", "提交一页双路径战略建议，列出触发切换的条件。"],
+    ["课堂研讨", "增长目标与合规底线", "区域销售团队要求提前确认一笔尚在验收的订单，以达成年底考核。", "目标制定、审批与信息报告中有哪些控制缺口？", "绘制风险与控制对应表，并提出一项激励调整。"],
+    ["情境实训", "海外扩张前的风险评审", "一家企业准备进入新市场，三个方案对资金、数据和本地供应商的依赖不同。", "董事会还需要哪些信息才能决定是否进入？", "按发生概率和损失影响排列风险，并给出应对人。"]
+  ]],
+  ["finance", "高级财务会计", "实质重于形式 · 透明披露 · 职业判断", [
+    ["案例研读", "期末附回购条款的销售", "企业在期末发出货物并收到款项，另有约定允许对方次月以约定价格要求企业回购。", "合同中的控制权、风险和商业目的如何影响你的会计判断？", "列明待核对的合同条款、资金记录和会计处理依据。"],
+    ["课堂研讨", "合并范围的边界", "甲公司持股不足一半，却长期主导乙公司的预算和经营决策。", "还应核实哪些权利与事实？仅凭持股比例会遗漏什么？", "写一份判断记录，把已知事实、尚缺证据和结论分别列出。"],
+    ["情境实训", "关联交易披露复核", "年末交易清单中两家供应商共用联系地址，交易金额明显增加。", "哪些线索需要进一步查证？如何避免从异常直接推定舞弊？", "提交一份询证和文件复核清单，记录需要补充的披露。"]
+  ]],
+  ["finance", "税法", "税收法定 · 依法纳税 · 征纳共治", [
+    ["课堂研讨", "交易事实和税务判断", "销售拟将一笔具有多个履约环节的交易笼统归为咨询服务，合同和实际交付描述存在差异。", "判断业务时需要先核实哪些事实、凭证和时间节点？", "拟一份事实核对单，标出需要查阅的最新依据。"],
+    ["情境实训", "申报复核与资料留痕", "会计交接时发现申报底稿金额与业务台账不一致，但当期复核人正在休假。", "怎样记录差异、建立证据链并向合适的负责人报告？", "提交一张对账表和一段差异说明。"]
+  ]],
+  ["finance", "智能审计实训", "审计独立性 · 职业怀疑 · 数据隐私", [
+    ["情境实训", "智能审计伦理困境决策沙盘", "系统提示期末多笔收入凭证与发运时间不匹配。被审计方称是接口延迟，并要求当日结案。", "面对系统提示与口头说明，你会选择结案、补查还是上报？各自需要什么证据？", "填写审计底稿，说明处理决定、补充程序和沟通对象。"],
+    ["案例研读", "审计抽样中的个人信息", "团队获得完整客户数据，其中含联系方式，但抽样只需要交易金额、日期和唯一编号。", "应保留哪些字段，谁可以访问样本，工作完成后如何处理副本？", "给出一份数据最小化后的样本字段与授权清单。"],
+    ["课堂研讨", "模型预警与职业判断", "异常评分高的交易集中于新开的分部，而抽样核对发现其中几笔确实是正常业务。", "怎样检验模型的局限，并决定是否调取更多凭证？", "写出人工复核步骤，并区分模型线索与审计证据。"]
+  ]],
+  ["engineering", "工程招投标与合同管理", "公平竞争 · 廉洁自律 · 契约精神", [
+    ["情境实训", "招投标流程演练", "某公共工程拟公开招标，需求方建议把某供应商独有参数列为硬性要求。", "这些参数如何证明为业务所需？如何处理对公平竞争的影响？", "复核并改写该条款，列出履行程序及留档材料。"],
+    ["案例研读", "中标之后的补充合同", "工程中标后双方准备签补充协议，计划调整工期、计价条件及部分施工内容。", "哪些变化应当先触发审查？如何追溯招标文件和批准依据？", "用对照表列出原条款、拟变更内容和待复核事项。"],
+    ["课堂研讨", "异常相似的三份投标文件", "三份投标文件的报价清单和错别字高度相似，但投标公司登记信息各不相同。", "哪些属于异常线索？怎样保存材料并走正式核查程序？", "整理证据清单及评标小组的记录要点。"]
+  ]],
+  ["engineering", "工程经济学", "全生命周期成本 · 公共效益 · 生态责任", [
+    ["案例研读", "污水处理项目的全周期成本", "方案甲建设成本低但能耗高，方案乙初始投资高且运行稳定，两个方案寿命不同。", "如何建立可比口径？哪些环境影响要在财务结果之外呈现？", "列出成本收益表字段，并为电价变化设计敏感性情景。"],
+    ["课堂研讨", "城乡交通项目的效益比较", "两条线路在客流量、村镇覆盖面和施工扰动方面各有优劣。", "如何呈现弱势群体出行改善和生态影响？", "提出一张包含可量化和定性因素的评价表。"],
+    ["情境实训", "存量项目是否继续投入", "已投入一部分资金的项目遭遇需求下调，后续施工尚未开工。", "怎样区分沉没成本与尚可避免的成本？", "比较暂停、缩减和继续三个方案的增量影响。"]
+  ]],
+  ["digital", "信息+课程（各专业）", "数据向善 · 算法公平 · 信息伦理", [
+    ["案例研读", "会员定价中的算法偏差", "相同条件下，部分老客户报告看到的报价高于新客户。平台称价格由多个动态因素确定。", "如何控制商品、时间、地域等变量，判断差异是否真实存在？", "制定对照测试方案和异常处理流程。"],
+    ["课堂研讨", "课堂数据能否用于训练模型", "导师拟用匿名课堂作业训练分类模型，样本包含自由填写的背景信息。", "移除姓名后还有哪些信息可能识别个人？当初的收集目的是什么？", "绘制数据流转表，标出需删除或重新授权的字段。"],
+    ["情境实训", "供应链信息系统切换", "企业要迁移核心采购系统，有的模块可独立替换，有的依赖原厂接口。", "如何比较兼容性、可维护性与业务中断风险？", "设计分批迁移、验收和回退计划。"]
+  ]],
+  ["digital", "管理数据分析", "数据诚信 · 可复核分析 · 决策责任", [
+    ["案例研读", "经营看板里的口径变化", "新看板显示续费率上升，团队后来发现统计范围剔除了部分临近到期客户。", "如何区分业务变动和口径变动？历史结果应怎样说明？", "写出口径说明，按固定样本重新设计对照指标。"],
+    ["课堂研讨", "异常值是否应该删除", "交易流水存在几笔远高于平常的金额，分析师准备在报告中直接删除。", "哪些依据能证明录入错误？若属于真实交易，应怎样展示？", "设计原始、排除和稳健统计三个版本的敏感性比较。"],
+    ["情境实训", "用学生调查做资源配置", "课堂调查主要由经常到图书馆的同学填写，结论拟用于安排自习区开放时间。", "抽样偏差可能遗漏哪些需求？哪些结果可以采用？", "写出补样方案，并给决策者说明样本限制。"]
+  ]]
+];
+
+caseTopics.push(["finance", "企业纳税筹划", "依法筹划 · 业财税一体 · 诚信执业", [
+  ["情境实训", "比较两种交易安排的合规性", "企业准备重订采购与服务合同。方案甲保持实际业务流程并公开分列真实履约事项，方案乙拟把合同写成与履约不一致的交易。",
+    "应如何按业务、财务、税务三环节核查两种安排？", "还原真实交付并核对合同、发票、资金和账务，引用适用期间的税收依据，比较方案的成本和风险，记录合规决策。"]
+]]);
+const demonstrationThemes = {
+  "证券投资学": "理性投资 · 诚信披露 · 金融服务实体经济",
+  "成本管理会计": "精益管理 · 职业诚信 · 科学决策"
+};
+const additionalCourses = Object.keys(schoolVideos)
+  .filter(title => title !== "纳税筹划" && !caseTopics.some(([, courseTitle]) => courseTitle === title))
+  .map(title => ["finance", title, demonstrationThemes[title] || "学院思政示范课程", []]);
+
+const withVideos = document.body.dataset.media === "video";
+const courses = [...caseTopics, ...additionalCourses].map(([seriesId, title, theme, samples], index) => {
+  const themeDesign = courseThemes[title];
+  const material = courseMaterials[title] || {slug: themeDesign.slug, summary: themeDesign.summary, topics: themeDesign.steps, documents: [], videos: []};
+  const sampleResources = samples.map(([type, title, scenario, question, task]) =>
+    ({ kind: "sample", type, title, scenario, question, task }));
+  if (!sampleResources.length && themeDesign.activity) {
+    const [question, task] = themeDesign.activity;
+    sampleResources.push({kind: "sample", type: "互动练习", title: themeDesign.title, scenario: "", question, task});
+  }
+  const resources = [...materialResources(material), ...(typeof supplementalResources === "undefined" ? [] : supplementalResources[title] || []), ...sampleResources];
+  const casebook = title === "企业纳税筹划" ? taxPlanningCasebook : teachingCasebooks[title] || legacyCasebooks[title];
+  if (title === "工程招投标与合同管理") resources.unshift(...tenderingMaterials);
+  if (casebook) {
+    const keywords = casebook.chapters.flatMap(chapter => chapter.cases.map(entry => entry.title)).join(" ");
+    if (casebook.kind) resources.unshift({ ...casebook, keywords });
+    else resources.find(resource => resource.path.split("#")[0] === casebook.path.split("#")[0]).keywords = keywords;
+  }
+  const officialVideos = withVideos ? (schoolVideos[title === "企业纳税筹划" ? "纳税筹划" : title] || []) : [];
+  for (const video of officialVideos) {
+    const existing = resources.find(resource => resource.path === (video.replaces || video.path));
+    if (existing) {
+      existing.path = video.path;
+      existing.duration = video.duration;
+      existing.source = video.source;
+    } else resources.unshift({ ...video, kind: "video", type: "官网示范视频" });
+  }
+  return {
+    id: index + 1, seriesId, title, theme, themeDesign, material, casebook,
+    resources: withVideos ? resources : resources.filter(resource => resource.kind !== "video"),
+    preview: officialVideos.length ? resources.findIndex(resource => resource.path === officialVideos[0].path) : -1
+  };
+});
+
+const $ = selector => document.querySelector(selector);
+const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+})[char]);
+const palette = id => series.find(item => item.id === id);
+const styleFor = item => `--series-color:${item.color};--series-bg:${item.background}`;
+const state = { seriesId: "all" };
+const search = $("#query");
+const modal = $("#detail");
+const modalBody = $("#modal-body");
+const coursePage = $("#course-page");
+const home = $("#home");
+const libraryTitle = document.title;
+
+renderHomeCourses();
+renderLearningSubjects(courses);
+startHomeSlides();
+startStudyTicket(courses);
+$("#series-grid").innerHTML = [
+  `<button class="series-tile series-tile-all" type="button" data-series="all" aria-pressed="true">
+    <span class="icon" aria-hidden="true">全</span>
+    <span><strong>全部课程</strong><small>共 ${courses.length} 门课程资源</small></span>
+  </button>`,
+  ...series.map(item => `
+  <button class="series-tile" type="button" data-series="${item.id}" aria-pressed="false" style="${styleFor(item)}">
+    <span class="icon" aria-hidden="true">${item.mark}</span>
+    <span><strong>${item.name}</strong><small>${item.subtitle}</small></span>
+  </button>`)
+].join("");
+$("#filters").innerHTML = '<span class="result" id="matches" role="status"></span>';
+
+function matchingCourses() {
+  return courses.filter(course => {
+    const metadata = [course.title, course.theme, course.themeDesign.title, palette(course.seriesId).name, ...course.material.topics, ...courseElements(course)];
+    const resources = course.resources.flatMap(resource => [resource.title, resource.type, resource.description, resource.scenario, resource.keywords]);
+    return (state.seriesId === "all" || course.seriesId === state.seriesId)
+      && matchesTerms([...metadata, ...resources], search.value);
+  });
+}
+
+function renderCourses() {
+  const matches = matchingCourses();
+  const group = palette(state.seriesId);
+  const introduction = $("#series-introduction");
+  introduction.hidden = !group;
+  if (group) introduction.innerHTML = `<h3>${group.name}</h3><p>${seriesIntroductions[group.id]}</p>`;
+  const display = matches;
+  for (const button of home.querySelectorAll("button[data-series]")) {
+    button.setAttribute("aria-pressed", String(button.dataset.series === state.seriesId));
+  }
+  const scopeLabel = group ? `${group.name} · ` : "";
+  $("#matches").textContent = matches.length ? `${scopeLabel}共 ${matches.length} 门课程` : "未找到匹配课程";
+  $("#course-grid").innerHTML = display.map(course => {
+    const group = palette(course.seriesId);
+    return `
+      <article class="course" style="${courseStyle(course)}">
+        <div class="course-top"><span class="badge">${group.name}</span>${renderCourseElements(course, "catalog")}</div>
+        <h3><a href="${courseHref(course)}" data-visit>${escapeHtml(course.title)}</a></h3>
+        ${renderCoursePreview(course)}
+        <p>${escapeHtml(coursePathways[course.title]?.title || course.themeDesign.title)}</p>
+        <div class="course-resource-samples">${coursePreviewLinks(course)}</div>
+        <div class="card-end">
+        <a class="link-button" data-visit href="${courseHref(course)}" aria-label="浏览${course.title}的资源">查看资源 <span aria-hidden="true">→</span></a>
+        </div>
+      </article>`;
+  }).join("") || '<div class="empty">没有找到匹配课程。<button class="link-button" type="button" id="clear-filters">清除筛选</button></div>';
+  bindCoursePreviews($("#course-grid"));
+}
+
+function coursePreviewLinks(course) {
+  const samples = course.resources.map((item, index) => ({item, index})).filter(({item}) =>
+    item.kind === "document" || item.kind === "video").slice(0, 2);
+  return samples.map(({item, index}) => {
+    const tag = item.standalone ? "a" : "button";
+    const target = item.standalone ? `href="${escapeHtml(item.path)}"` : `type="button" data-resource="${course.id}:${index}"`;
+    const isVideo = item.kind === "video";
+    return `<${tag} ${target} class="resource-preview-link">
+      <span class="resource-kind-badge ${isVideo ? "resource-kind-video" : "resource-kind-doc"}">${isVideo ? "视频" : "文档"}</span><strong>${escapeHtml(item.title)}</strong>
+    </${tag}>`;
+  }).join("");
+}
+
+function setSeries(id) {
+  state.seriesId = id;
+  renderCourses();
+}
+
+function showDialog(title, body, wide = false) {
+  const alreadyOpen = modal.open;
+  modal.classList.toggle("wide-view", wide);
+  $("#modal-title").textContent = title;
+  modalBody.innerHTML = body;
+  if (!alreadyOpen) modal.showModal();
+  modal.scrollTop = 0;
+  modal.querySelector(".close").focus();
+}
+
+function openIndexedCase(course, entry) {
+  const path = entry.path || `${course.casebook.path.split("#")[0]}#case-${entry.number}`;
+  const title = entry.title.startsWith("案例 ") ? entry.title : `案例 ${entry.number}｜${entry.title}`;
+  showDocument({title, path}, '<button class="link-button" type="button" data-close-detail>返回案例索引</button>',
+    course.title === "税法" ? casePracticeAction(course, entry.number) : "");
+}
+
+function casePracticeAction(course, number) {
+  return number && practiceEntries(course).some(entry => entry.number === number)
+    ? `<button class="btn solid" type="button" data-practice="${course.id}:${number}">练习这个案例</button>` : "";
+}
+
+function showDocument(resource, back, action = "") {
+  const path = escapeHtml(resource.path);
+  const embedded = path.includes("pdf-reader.html?") ? `${path}&amp;embed=1` : path;
+  showDialog(resource.title, `<div class="reader-tools">
+    ${back}${action}<a class="link-button" href="${path}" target="_blank" rel="noopener">在新标签页阅读</a>
+  </div><iframe class="document-reader" src="${embedded}" title="${escapeHtml(resource.title)}"></iframe>`, true);
+}
+
+function showResource(course, index) {
+  const resource = course.resources[index];
+  const back = coursePage.hidden
+    ? `<a class="link-button" href="${courseHref(course)}">查看课程资源 →</a>`
+    : '<button class="link-button" type="button" data-close-detail>返回课程资源</button>';
+  if (resource.kind === "document" || resource.kind === "case") {
+    showDocument(resource, back, casePracticeAction(course, resource.number));
+    return;
+  }
+  if (resource.kind === "video") {
+    const sourceLink = resource.source
+      ? `<a class="link-button" href="${escapeHtml(resource.source)}" target="_blank" rel="noopener">查看官网来源 ↗</a>`
+      : "";
+    showDialog(resource.title, `<div class="reader-tools">${back}${sourceLink}</div>
+      <video class="video-player" src="${escapeHtml(resource.path)}" aria-label="${escapeHtml(resource.title)}"
+        controls controlslist="nodownload" playsinline preload="metadata">当前浏览器不支持播放此视频。</video>
+      <p class="media-status" role="status" hidden>无法载入视频，请检查网页旁的 course-assets 文件夹是否完整。</p>`, true);
+    const video = modalBody.querySelector("video");
+    const status = modalBody.querySelector(".media-status");
+    video.addEventListener("error", () => { status.hidden = false; });
+    video.play().catch(() => {});
+    return;
+  }
+  const body = `<p>${resource.type} · 教学样例</p><article class="lesson">
+      <h3>案例情境</h3><p>${resource.scenario}</p>
+      <h3>讨论问题</h3><p>${resource.question}</p>
+      <h3>学生任务</h3><p>${resource.task}</p></article>
+`;
+  showDialog(resource.title, `${back}<div style="margin-top:10px">${body}</div>`);
+}
+
+function showGuide(guide, course) {
+  if (guide === "plan") {
+    showDialog("教学设计模板", `<form class="form-stack" id="plan-form">
+      <label>选择课程<select id="plan-course">${courses.map(course => `<option value="${course.id}">${course.title}</option>`).join("")}</select></label>
+      <label>选择资源<select id="plan-resource"></select></label>
+      <button type="submit" class="btn solid">生成教学提纲</button>
+    </form><div id="lesson-plan" class="lesson" aria-live="polite"></div>`);
+    if (course) $("#plan-course").value = course.id;
+    fillPlanResources();
+    return;
+  }
+  if (guide === "teacher") {
+    showDialog("思政资源应用与建议", `<div class="lesson">${course ? `<p>${escapeHtml(courseConstruction[course.material.slug])}</p>` : ""}<ol>
+      <li>按课程章节选取资源，把一个知识点、一个职业判断和一项学生产出写进教案。</li>
+      <li>先发案例材料，课堂上让小组标注事实与待核实信息，再交换论证。</li>
+      <li>按专业判断、证据使用与职业伦理三个维度反馈。税法资料可按授课年份核对政策口径。</li>
+    </ol><p><a class="link-button" href="https://www.moe.gov.cn/srcsite/A08/s7056/202006/t20200603_462437.html" target="_blank" rel="noopener">教育部《高等学校课程思政建设指导纲要》 ↗</a></p>
+    <button class="btn solid" data-guide="plan" ${course ? `data-guide-course="${course.id}"` : ""} type="button">打开教学设计模板</button></div>`);
+  } else {
+    const tax = courses.find(item => item.title === "税法");
+    const selected = course || tax;
+    showDialog("学生学习指南", `<div class="student-guide">
+      <p>先读案例，写下关键事实与待核实信息。作答时说明判断依据，再对照参考要点修订结论。</p>
+      <section class="student-panel"><h3>答题互动区</h3>
+        <label class="learning-form">选择课程<select id="student-course">
+          ${courses.map(item => `<option value="${item.id}" ${item === selected ? "selected" : ""}>${escapeHtml(item.title)}</option>`).join("")}
+        </select></label>
+        <p id="student-practice-count" class="learning-note"></p>
+        <button type="button" class="btn solid" id="student-practice">开始答题</button>
+      </section>
+    </div>`, true);
+    const select = $("#student-course");
+    const selectedCourse = () => courses.find(item => item.id === Number(select.value));
+    function updateGuide() {
+      const current = selectedCourse();
+      const progress = learningStorage.read(`practice:${current.themeDesign.slug}`, {});
+      $("#student-practice-count").textContent = `${Object.values(progress).filter(item => item.submitted).length} / ${practiceEntries(current).length} 题已作答`;
+    }
+    select.addEventListener("change", updateGuide);
+    $("#student-practice").addEventListener("click", () => showPractice(selectedCourse()));
+    updateGuide();
+  }
+}
+
+function fillPlanResources() {
+  const course = courses.find(item => item.id === Number($("#plan-course").value));
+  $("#plan-resource").innerHTML = course.resources.map((resource, index) =>
+    `<option value="${index}">${escapeHtml(resource.title)}</option>`).join("");
+  $("#lesson-plan").replaceChildren();
+}
+
+function resetFilters() {
+  search.value = "";
+  setSeries("all");
+}
+
+const views = new Map([...home.querySelectorAll("[data-view]")].map(view => [view.dataset.view, view]));
+function updatePage() {
+  const course = courses.find(item => courseHref(item) === location.hash ||
+    (item.material.slug === "tax-law" && location.hash === "#learn-tax-law"));
+  const [route, query] = location.hash.slice(1).split("?", 2);
+  const learningCourse = course ? null : courses.find(item => learningHref(item) === location.hash);
+  const activeView = learningCourse ? "showcase" : views.has(route) ? route : "home";
+  if (modal.open) modal.close();
+  document.querySelectorAll(".intro-film video").forEach(video => video.pause());
+  home.hidden = Boolean(course);
+  coursePage.hidden = !course;
+  for (const [name, view] of views) view.hidden = name !== activeView;
+  if (activeView === "showcase") renderLearningView(learningCourse);
+  if (activeView === "guides" && query) chooseTeachingCourse(new URLSearchParams(query).get("course"));
+  if (activeView === "ethics-hub" && query) {
+    const element = new URLSearchParams(query).get("element");
+    if (element !== null) openCaseHub?.(element);
+  }
+  const heading = learningCourse ? $("#learning-course-title") : views.get(activeView).querySelector("h1, h2");
+  document.title = course ? `${course.title}｜${libraryTitle}` :
+    activeView === "home" ? libraryTitle : `${heading.textContent}｜${libraryTitle}`;
+  if (course) {
+    renderCoursePage(course, coursePage);
+    coursePage.querySelector("h1").focus({preventScroll: true});
+    libraryEngagement.openCourse(course.material.slug);
+  } else {
+    heading.tabIndex = -1;
+    heading.focus({preventScroll: true});
+    if (activeView === "home") updateRecommendations();
+    if (activeView === "analytics" && typeof refreshAnalytics === "function") refreshAnalytics();
+  }
+  if (route === "home-series" || route === "home-catalog") $("#home-series").scrollIntoView({block: "start"});
+  else window.scrollTo({top: 0, behavior: "instant"});
+  for (const link of document.querySelectorAll(".top nav a")) {
+    const active = link.hash === (course ? "#resources" : `#${activeView}`);
+    link.classList.toggle("active", active);
+    if (active) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
+}
+
+function updateRecommendations() {
+  const history = libraryEngagement.courseHistory();
+  const recent = courses.find(course => course.material.slug === history[0]);
+  const date = new Date();
+  const day = date.getFullYear() * 366 + date.getMonth() * 31 + date.getDate();
+  const ranked = courses.map((course, index) => ({
+    course, score: (recent && recent !== course && recent.seriesId === course.seriesId ? 30 : 0) +
+      (!history.includes(course.material.slug) ? 8 : 0) + (index * 17 + day) % 23 / 23
+  })).sort((first, second) => second.score - first.score).slice(0, 3);
+  $("#recommendation-reason").textContent = recent ? `根据最近浏览的《${recent.title}》推荐` : "今日推荐课程";
+  $("#recommended-courses").innerHTML = ranked.map(({course}) => `<a data-visit href="${courseHref(course)}">
+    <strong>${escapeHtml(course.title)}</strong><span>${escapeHtml(coursePathways[course.title]?.title || course.themeDesign.title)}</span>
+    <span aria-hidden="true">→</span></a>`).join("");
+}
+
+document.addEventListener("click", event => {
+  const target = event.target.closest("button, a");
+  if (!target) return;
+  if (target.hasAttribute("data-visit") || target.id === "browse") recordLibraryVisit();
+  if (target.dataset.series) setSeries(target.dataset.series);
+  for (const toggle of document.querySelectorAll('[data-elements-toggle][aria-expanded="true"]')) {
+    if (toggle !== target && !toggle.parentElement.contains(target)) toggle.setAttribute("aria-expanded", "false");
+  }
+  if (target.hasAttribute("data-elements-toggle")) {
+    target.setAttribute("aria-expanded", String(target.getAttribute("aria-expanded") !== "true"));
+  }
+  if (target.id === "clear-filters") resetFilters();
+  if (target.id === "clear-filters") search.focus();
+  if (target.dataset.guide) {
+    event.preventDefault();
+    const course = courses.find(item => item.id === Number(target.dataset.guideCourse));
+    showGuide(target.dataset.guide, course || courses.find(item => courseHref(item) === location.hash));
+  }
+  if (target.hasAttribute("data-tax-practice")) showPractice(courses.find(item => item.title === "税法"));
+  if (target.dataset.practice) {
+    const [id, number] = target.dataset.practice.split(":").map(Number);
+    showPractice(courses.find(item => item.id === id), number);
+  }
+  if (target.dataset.taxReading) {
+    const tax = courses.find(item => item.title === "税法");
+    const entry = tax.resources.find(item => item.kind === "case" && item.number === Number(target.dataset.taxReading));
+    if (entry) showDocument(entry,
+      `<button class="link-button" type="button" data-practice="${tax.id}:${entry.number}">返回当前题目</button>`);
+  }
+  if (target.dataset.resource) {
+    const [id, index] = target.dataset.resource.split(":").map(Number);
+    showResource(courses.find(item => item.id === id), index);
+  }
+  if (target.matches(".close, [data-close-detail]")) modal.close();
+});
+
+search.addEventListener("input", renderCourses);
+modal.addEventListener("click", event => { if (event.target === modal) modal.close(); });
+modal.addEventListener("close", () => { if (!modal.open) modalBody.replaceChildren(); });
+modal.addEventListener("change", event => { if (event.target.id === "plan-course") fillPlanResources(); });
+modal.addEventListener("submit", event => {
+  if (event.target.id !== "plan-form") return;
+  event.preventDefault();
+  const course = courses.find(item => item.id === Number($("#plan-course").value));
+  const resource = course.resources[Number($("#plan-resource").value)];
+  const action = resource.kind === "video" ? "观看" : "阅读";
+  const question = course.title === "税法" ? "核对案例交易事实、对应的税务口径及适用期间。" : "从材料中选出一个专业判断，讨论它依赖哪些事实和假设。";
+  const task = course.title === "税法" ? "每组提交一份事实、政策依据和判断结果的对照表。" : "每组提交一份判断结论和证据清单。";
+  $("#lesson-plan").innerHTML = `<h3>${course.title} · 30 分钟课堂提纲</h3><ol>
+    <li>导入（5 分钟）：${action}《${escapeHtml(resource.title)}》的选段，指出涉及的关键事实。</li>
+    <li>小组分析（12 分钟）：${escapeHtml(resource.question || question)}</li>
+    <li>汇报（8 分钟）：${escapeHtml(resource.task || task)}</li>
+    <li>反馈（5 分钟）：对照专业判断、资料依据与职业责任三个维度点评。</li>
+  </ol>`;
+});
+window.addEventListener("hashchange", updatePage);
+renderCourses();
+$("#resource-load-hint").hidden = true;
+const openCaseHub = startCaseHub(courses);
+const chooseTeachingCourse = startTeachingMap(courses);
+updatePage();
+recordLibraryVisit();
+if (typeof startShowcase === "function") startShowcase();
+if (typeof startExemplars === "function") startExemplars(showDialog);
+if (typeof startAnalytics === "function") startAnalytics(courses, courseHref);
+</script>
+<script defer src="course-assets/knowledge-audio.js?v=20261224a"></script>
+<script defer src="course-assets/auth-ui.js?v=20261224a"></script>
+</body>
+</html>

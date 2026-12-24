@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>税法违规案例集｜企业纳税筹划</title>
+  <link rel="stylesheet" href="tax-question-bank.css">
+  <link rel="stylesheet" href="tax-sky.css">
+  <link rel="stylesheet" href="tax-practice.css">
+  <link rel="stylesheet" href="tax-violation-cases.css">
+  <script defer src="tax-violation-cases-data.js"></script>
+  <script defer src="tax-violation-cases.js"></script>
+  <script defer src="../engagement.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="frame topbar-inner">
+      <a class="back-link" href="../../hongxin-resource-library.html#course-tax-planning">← 企业纳税筹划</a>
+      <div class="topbar-links">
+        <a class="source-link" href="tax-planning-integration.html">业财税一体化</a>
+        <a class="source-link" href="../../hongxin-resource-library.html#course-tax-law">税法课程</a>
+      </div>
+    </div>
+  </header>
+  <main class="frame violation-bank">
+    <section class="application-index" aria-labelledby="violation-title">
+      <header class="analysis-header">
+        <div>
+          <h1 id="violation-title">税法违规案例集</h1>
+          <p>以案为鉴、以法明界。精选国家税务总局及最高人民法院公开曝光的 18 起涉税违法典型案件，对照剖析违规手法、惩处后果与合规筹划边界。</p>
+        </div>
+      </header>
+      <div id="violation-kpis" class="violation-kpi-strip" aria-label="案例库统计概览"></div>
+      <nav id="violation-categories" class="analysis-filter" aria-label="按违规类别筛选案例"></nav>
+      <div class="analysis-workspace">
+        <aside aria-label="违规案例目录">
+          <div class="practice-tools">
+            <label class="practice-search-label">
+              <span class="visually-hidden">搜索税法违规案例</span>
+              <input id="violation-search" type="search" placeholder="检索公司、主播、税种或违法手法…" autocomplete="off">
+            </label>
+            <select id="violation-severity" aria-label="按查处后果级别筛选">
+              <option value="all">全部查处级别（18例）</option>
+              <option value="criminal">刑事追责</option>
+              <option value="major">500 万元以上大额追缴</option>
+              <option value="admin">行政处罚与失信惩戒</option>
+            </select>
+          </div>
+          <p id="violation-filter-hint" class="practice-filter-hint" role="status"></p>
+          <ul id="violation-list" class="analysis-results"></ul>
+        </aside>
+        <div>
+          <article id="violation-detail" class="analysis-question" aria-labelledby="violation-current"></article>
+          <nav class="lesson-pages practice-navigation" aria-label="逐案浏览">
+            <button type="button" id="violation-prev" class="btn light">← 上一案</button>
+            <span id="violation-position"></span>
+            <button type="button" id="violation-next" class="btn light">下一案 →</button>
+          </nav>
+        </div>
+      </div>
+      <footer class="violation-footer">
+        <p>以上案例均依据国家税务总局、地方税务稽查局及最高人民法院公开通报整理，用于高校《企业纳税筹划》课程教学警示。开展涉税业务筹划时，请严格对照现行有效税法条文与最新官方政策口径。</p>
+        <div class="violation-footer-links">
+          <a href="https://www.chinatax.gov.cn/" target="_blank" rel="noopener">国家税务总局官网 ↗</a>
+          <a href="https://www.court.gov.cn/" target="_blank" rel="noopener">最高人民法院官网 ↗</a>
+        </div>
+      </footer>
+    </section>
+    <noscript><p>启用 JavaScript 后可交互筛选和逐案查阅税法违规案例集。</p></noscript>
+  </main>
+<script defer src="../knowledge-audio.js"></script>
+</body>
+</html>

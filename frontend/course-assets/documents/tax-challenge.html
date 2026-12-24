@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>税法闯关</title><link rel="stylesheet" href="tax-learning.css">
+<script defer src="tax-question-data.js"></script><script defer src="tax-question-expanded.js"></script><script defer src="tax-knowledge-points.js"></script><script defer src="tax-knowledge-sources.js"></script><script defer src="tax-review.js"></script><script defer src="tax-challenge-games.js"></script><link rel="stylesheet" href="../tax-progress.css"><script defer src="../tax-progress.js"></script><script defer src="tax-challenge.js"></script><script defer src="../engagement.js"></script></head>
+<body class="challenge">
+<header class="learn-bar"><a href="../../hongxin-resource-library.html#course-tax-law">← 税法课程</a><a href="tax-knowledge.html">税法知识星图</a><a href="tax-question-bank.html">返回配套学习</a></header>
+<main class="learn-wrap">
+  <header class="learn-hero"><div><h1>税法闯关</h1><p>选择玩法和税法单元。答题点亮灯塔、翻牌配对，也可回顾错题。</p></div><div id="challenge-score" class="game-score" aria-live="polite"></div></header>
+  <div class="game-modes" role="group" aria-label="选择玩法">
+    <button type="button" data-mode="beacon" aria-pressed="false">海岛灯塔</button>
+    <button type="button" data-mode="memory" aria-pressed="false">星卡翻翻乐</button>
+    <button type="button" data-mode="classic" aria-pressed="true">综合挑战</button>
+    <button type="button" data-mode="judge" aria-pressed="false">判断快答</button>
+    <button type="button" data-mode="match" aria-pressed="false">概念配对</button>
+    <button type="button" data-mode="order" aria-pressed="false">流程排序</button>
+  </div>
+  <div class="game-layout">
+    <aside class="learn-panel game-stages"><h2>选择关卡</h2><div id="stages"></div></aside>
+    <section class="learn-panel game-arena" id="game-arena" aria-label="闯关题目">
+      <div id="game-meta" role="status"></div><div id="game-card"></div>
+    </section>
+  </div>
+</main><script defer src="../knowledge-audio.js"></script>
+</body></html>

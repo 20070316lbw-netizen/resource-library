@@ -1,0 +1,32 @@
+# Secrets & environment
+.env
+*.env.local
+.jwt_secret
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Runtime data & SQLite
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.db
+data/
+backups/
+uploads/
+
+# Heavy media (synced separately to /data/resource-library/media/)
+frontend/course-assets/videos/
+frontend/course-assets/audio-cache/
+frontend/course-assets/originals/
+frontend/course-assets/documents/pdf-pages/
+frontend/course-assets/documents/figures/
+frontend/course-assets/documents/tendering/
+
+# Archives & OS
+*.zip
+.DS_Store
+Thumbs.db
