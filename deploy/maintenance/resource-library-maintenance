@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# 资源库维护页开关：sudo resource-library-maintenance on|off|status
+set -euo pipefail
+
+ACTIVE=/etc/nginx/conf.d/resource-library.conf
+NORMAL=/etc/nginx/maintenance/resource-library-normal.conf
+MAINT=/etc/nginx/maintenance/resource-library-maintenance.conf
+REPO_NORMAL=/srv/resource-library/deploy/nginx.conf
+
+usage() {
+  echo "用法: sudo resource-library-maintenance {on|off|status|refresh-normal}"
+  echo "  on             切换到维护页（网站显示“服务器维护中”）"
+  echo "  off            恢复正式站点"
+  echo "  status         查看当前模式"
+  echo "  refresh-normal 从 /srv/resource-library/deploy/nginx.conf 刷新正式配置"
+}
+
+[ $# -eq 1 ] || { usage; exit 2; }
+
+case "$1" in
+  on)
+    [ -f "$MAINT" ] || { echo "缺少维护配置: $MAINT" >&2; exit 1; }
+    install -m 644 "$MAINT" "$ACTIVE"
+    nginx -t
+    systemctl reload nginx
+    echo "维护模式已开启：访问 http://<服务器IP>/ 将显示维护页。"
+    ;;
+  off)
+    [ -f "$NORMAL" ] || { echo "缺少正式配置: $NORMAL（可先执行 refresh-normal）" >&2; exit 1; }
+    install -m 644 "$NORMAL" "$ACTIVE"
+    nginx -t
+    systemctl reload nginx
+    echo "维护模式已关闭：已恢复正式站点。"
+    ;;
+  status)
+    if grep -q 'root /srv/maintenance;' "$ACTIVE" 2>/dev/null; then
+      echo "维护模式：开启 (ON)"
+    else
+      echo "维护模式：关闭 (OFF)"
+    fi
+    ;;
+  refresh-normal)
+    install -m 644 "$REPO_NORMAL" "$NORMAL"
+    echo "已从仓库刷新正式 nginx 配置：$NORMAL"
+    echo "若当前为正式模式，请执行 sudo resource-library-maintenance off 使其生效。"
+    ;;
+  *)
+    usage; exit 2;
+    ;;
+esac

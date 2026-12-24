@@ -86,3 +86,29 @@ chmod +x scripts/sync_media.sh
   # Docker 方式：cd deploy && docker compose up -d --build
   ```
   因为媒体、上传文件和数据库都在 `/data/resource-library/`，升级代码不会影响任何数据。
+
+## 维护模式（服务器维护页）
+
+维护页位于 `/srv/maintenance`，可通过一条命令切换整站显示“服务器维护中”，期间仍可继续操作后端数据与媒体文件：
+
+```bash
+# 首次安装（仓库更新后也可重新执行）
+sudo bash /srv/resource-library/deploy/install-maintenance.sh
+
+# 开启维护模式（网站显示维护页）
+sudo resource-library-maintenance on
+
+# 维护完成，恢复正式站点
+sudo resource-library-maintenance off
+
+# 查看当前状态
+sudo resource-library-maintenance status
+
+# 仓库 deploy/nginx.conf 更新后，刷新正式配置并应用
+sudo resource-library-maintenance refresh-normal && sudo resource-library-maintenance off
+```
+
+- 维护页带 30 秒自动刷新，恢复后会自行跳回正式站点；手机端与桌面端均已适配。
+- 维护模式通过替换 `/etc/nginx/conf.d/resource-library.conf` 实现，原正式配置保存在 `/etc/nginx/maintenance/resource-library-normal.conf`，可随时 `off` 恢复。
+- 维护期间后端 `resource-library-api` 保持运行，数据、上传和媒体不受影响。
+- 旧版静态页链接 `/hongxin-resource-library.html` 已在 `deploy/nginx.conf` 中 302 重定向到新首页，旧文档内的“返回资源库”链接可正常使用。
